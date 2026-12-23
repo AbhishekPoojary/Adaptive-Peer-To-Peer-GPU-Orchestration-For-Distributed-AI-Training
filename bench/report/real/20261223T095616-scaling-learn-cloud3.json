@@ -1,0 +1,132 @@
+{
+ "kind": "scaling",
+ "label": "learn-cloud3",
+ "machines": 3,
+ "fleet": [
+  {
+   "name": "node-02",
+   "gpus": [],
+   "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+   "cores": 12,
+   "enrolled_by": null
+  },
+  {
+   "name": "node-12",
+   "gpus": [
+    "Tesla T4"
+   ],
+   "cpu": "x86_64",
+   "cores": 2,
+   "enrolled_by": "panchan330"
+  },
+  {
+   "name": "node-13",
+   "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+   ],
+   "cpu": "x86_64",
+   "cores": 4,
+   "enrolled_by": "panchan330"
+  }
+ ],
+ "spec": {
+  "dataset": "cifar10",
+  "model": "small_cnn",
+  "epochs": 1,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "world_size": 1,
+  "sync_every": 1
+ },
+ "scheduler": "round_robin",
+ "jobs": [
+  {
+   "id": "c4b8254b-1eb3-4f16-a7d6-c1018be73010",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-12"
+   ],
+   "attempts": 2,
+   "wait_s": 1.124457836151123,
+   "jct_s": 75.13369393348694,
+   "submitted": 1798019526.457832,
+   "finished": 1798019601.591526,
+   "accuracy": 0.4719
+  },
+  {
+   "id": "0a54cb19-c9d1-4a9a-9260-bda35527f08f",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-13"
+   ],
+   "attempts": 2,
+   "wait_s": 0.9470181465148926,
+   "jct_s": 78.61926317214966,
+   "submitted": 1798019526.886232,
+   "finished": 1798019605.505495,
+   "accuracy": 0.45
+  },
+  {
+   "id": "f7655f92-1602-495d-a88b-35a7e6b6a71b",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-02"
+   ],
+   "attempts": 1,
+   "wait_s": 0.34308695793151855,
+   "jct_s": 117.31942105293274,
+   "submitted": 1798019527.130723,
+   "finished": 1798019644.450144,
+   "accuracy": 0.5344
+  },
+  {
+   "id": "044310e5-6cec-44e3-b020-3cf9d2f41273",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-12"
+   ],
+   "attempts": 1,
+   "wait_s": 76.88361406326294,
+   "jct_s": 121.08672189712524,
+   "submitted": 1798019527.287313,
+   "finished": 1798019648.374035,
+   "accuracy": 0.5092
+  },
+  {
+   "id": "45398d7c-41a4-4172-8bd3-cd53b57b82b5",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-13"
+   ],
+   "attempts": 1,
+   "wait_s": 80.25520491600037,
+   "jct_s": 121.61085891723633,
+   "submitted": 1798019527.492708,
+   "finished": 1798019649.103567,
+   "accuracy": 0.4968
+  },
+  {
+   "id": "73ddf3e9-ce76-4523-8b52-9f77a8fdac46",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-02"
+   ],
+   "attempts": 2,
+   "wait_s": 119.2321298122406,
+   "jct_s": 242.53622102737427,
+   "submitted": 1798019527.678281,
+   "finished": 1798019770.214502,
+   "accuracy": 0.5784
+  }
+ ],
+ "completed": 6,
+ "makespan_s": 243.75666999816895,
+ "jobs_per_hour": 88.61295980192975
+}

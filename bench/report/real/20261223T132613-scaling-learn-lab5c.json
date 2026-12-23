@@ -1,0 +1,206 @@
+{
+ "kind": "scaling",
+ "label": "learn-lab5c",
+ "machines": 5,
+ "fleet": [
+  {
+   "name": "node-02",
+   "gpus": [],
+   "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+   "cores": 12,
+   "enrolled_by": null
+  },
+  {
+   "name": "node-03",
+   "gpus": [
+    "NVIDIA GeForce RTX 3050 Laptop GPU"
+   ],
+   "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+   "cores": 16,
+   "enrolled_by": "panchan330"
+  },
+  {
+   "name": "node-08",
+   "gpus": [
+    "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+   ],
+   "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+   "cores": 16,
+   "enrolled_by": "deekshu9191"
+  },
+  {
+   "name": "node-13",
+   "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+   ],
+   "cpu": "x86_64",
+   "cores": 4,
+   "enrolled_by": "panchan330"
+  },
+  {
+   "name": "node-14",
+   "gpus": [
+    "Tesla T4"
+   ],
+   "cpu": "x86_64",
+   "cores": 2,
+   "enrolled_by": "panchan330"
+  }
+ ],
+ "spec": {
+  "dataset": "cifar10",
+  "model": "small_cnn",
+  "epochs": 1,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "world_size": 1,
+  "sync_every": 1
+ },
+ "scheduler": "round_robin",
+ "jobs": [
+  {
+   "id": "33c64335-8480-46e5-a71b-e8d03bc4d554",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-14"
+   ],
+   "attempts": 1,
+   "wait_s": 0.6555221080780029,
+   "jct_s": 21.676784992218018,
+   "submitted": 1798032271.529038,
+   "finished": 1798032293.205823,
+   "accuracy": 0.4546
+  },
+  {
+   "id": "6919f235-1ae9-4c8c-a15e-70989b666464",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-02"
+   ],
+   "attempts": 1,
+   "wait_s": 1.1247329711914062,
+   "jct_s": 97.99523687362671,
+   "submitted": 1798032271.726201,
+   "finished": 1798032369.721438,
+   "accuracy": 0.6048
+  },
+  {
+   "id": "2d3bcbf9-0108-4c6f-ac10-c67185775a76",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-13"
+   ],
+   "attempts": 1,
+   "wait_s": 0.1745619773864746,
+   "jct_s": 19.85278081893921,
+   "submitted": 1798032272.017527,
+   "finished": 1798032291.870308,
+   "accuracy": 0.4823
+  },
+  {
+   "id": "406b17e1-7211-48cd-b743-022b415898c2",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 1.4420089721679688,
+   "jct_s": 26.834512948989868,
+   "submitted": 1798032272.210143,
+   "finished": 1798032299.044656,
+   "accuracy": 0.5038
+  },
+  {
+   "id": "0e501d98-bd88-4c77-9c0f-7e4e503e58f0",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-03"
+   ],
+   "attempts": 2,
+   "wait_s": 0.14862799644470215,
+   "jct_s": 97.15641498565674,
+   "submitted": 1798032272.483167,
+   "finished": 1798032369.639582,
+   "accuracy": 0.5804
+  },
+  {
+   "id": "48dea74b-f5ec-4370-a0e6-aaf607994e3a",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-13"
+   ],
+   "attempts": 1,
+   "wait_s": 20.43076491355896,
+   "jct_s": 39.26370191574097,
+   "submitted": 1798032272.682274,
+   "finished": 1798032311.945976,
+   "accuracy": 0.4521
+  },
+  {
+   "id": "94b03ee8-858e-4054-af36-c342865d8864",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-14"
+   ],
+   "attempts": 1,
+   "wait_s": 22.821356058120728,
+   "jct_s": 39.77277994155884,
+   "submitted": 1798032272.861747,
+   "finished": 1798032312.634527,
+   "accuracy": 0.469
+  },
+  {
+   "id": "5ecea324-2e8d-41f8-a485-770aa4b12bbd",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 29.30503797531128,
+   "jct_s": 51.04114103317261,
+   "submitted": 1798032273.064439,
+   "finished": 1798032324.10558,
+   "accuracy": 0.468
+  },
+  {
+   "id": "6ee2f54b-ab88-40e9-9153-e3c9561c04b1",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-13"
+   ],
+   "attempts": 1,
+   "wait_s": 41.06902194023132,
+   "jct_s": 60.98402786254883,
+   "submitted": 1798032273.355817,
+   "finished": 1798032334.339845,
+   "accuracy": 0.5074
+  },
+  {
+   "id": "22f2405e-8aca-478e-a664-f22315fa4867",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-14"
+   ],
+   "attempts": 1,
+   "wait_s": 41.92037105560303,
+   "jct_s": 59.971806049346924,
+   "submitted": 1798032273.673527,
+   "finished": 1798032333.645333,
+   "accuracy": 0.5319
+  }
+ ],
+ "completed": 10,
+ "makespan_s": 98.1923999786377,
+ "jobs_per_hour": 366.62715248666905
+}

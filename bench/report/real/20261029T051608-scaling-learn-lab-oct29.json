@@ -1,0 +1,165 @@
+{
+ "kind": "scaling",
+ "label": "learn-lab-oct29",
+ "machines": 4,
+ "fleet": [
+  {
+   "name": "node-02",
+   "gpus": [],
+   "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+   "cores": 12,
+   "enrolled_by": null
+  },
+  {
+   "name": "node-03",
+   "gpus": [
+    "NVIDIA GeForce RTX 3050 Laptop GPU"
+   ],
+   "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+   "cores": 16,
+   "enrolled_by": "panchan330"
+  },
+  {
+   "name": "node-06",
+   "gpus": [],
+   "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+   "cores": 12,
+   "enrolled_by": "labpc31"
+  },
+  {
+   "name": "node-07",
+   "gpus": [],
+   "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+   "cores": 12,
+   "enrolled_by": "labpc32"
+  }
+ ],
+ "spec": {
+  "dataset": "cifar10",
+  "model": "small_cnn",
+  "epochs": 1,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "world_size": 1,
+  "sync_every": 1
+ },
+ "scheduler": "round_robin",
+ "jobs": [
+  {
+   "id": "0c33a94d-5aa4-4e88-8596-9849931ebdf2",
+   "state": "RUNNING",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-07"
+   ],
+   "attempts": 1,
+   "wait_s": 0.9508578777313232,
+   "jct_s": null,
+   "submitted": 1793249765.459309,
+   "finished": null,
+   "accuracy": null
+  },
+  {
+   "id": "98ce3c0b-bb58-4fc8-b06c-ac157c3c7017",
+   "state": "RUNNING",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-02",
+    "node-06"
+   ],
+   "attempts": 4,
+   "wait_s": 0.5351178646087646,
+   "jct_s": null,
+   "submitted": 1793249765.795603,
+   "finished": null,
+   "accuracy": null
+  },
+  {
+   "id": "865b35c1-fca8-4dda-a1a9-b8671077a212",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-02"
+   ],
+   "attempts": 1,
+   "wait_s": 1.072857141494751,
+   "jct_s": 91.74205207824707,
+   "submitted": 1793249766.000274,
+   "finished": 1793249857.742326,
+   "accuracy": 0.508
+  },
+  {
+   "id": "239c8ebe-2a91-4729-8173-740cfb32730d",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-03"
+   ],
+   "attempts": 2,
+   "wait_s": 0.2638118267059326,
+   "jct_s": 77.00833487510681,
+   "submitted": 1793249766.187164,
+   "finished": 1793249843.195499,
+   "accuracy": 0.5899
+  },
+  {
+   "id": "c23d644c-72e2-4ab5-adfa-f7656c2acf88",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-03"
+   ],
+   "attempts": 1,
+   "wait_s": 80.20421981811523,
+   "jct_s": 113.21688389778137,
+   "submitted": 1793249766.393155,
+   "finished": 1793249879.610039,
+   "accuracy": 0.5529
+  },
+  {
+   "id": "0be17c78-7e68-4e96-be6f-e3234298e113",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-02"
+   ],
+   "attempts": 1,
+   "wait_s": 92.71818518638611,
+   "jct_s": 199.5368571281433,
+   "submitted": 1793249766.598333,
+   "finished": 1793249966.13519,
+   "accuracy": 0.5708
+  },
+  {
+   "id": "e9fdbebb-20e4-470a-af61-eda65a9236d9",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-03"
+   ],
+   "attempts": 1,
+   "wait_s": 113.93910908699036,
+   "jct_s": 157.24075508117676,
+   "submitted": 1793249766.90023,
+   "finished": 1793249924.140985,
+   "accuracy": 0.54
+  },
+  {
+   "id": "52f87736-f6c2-47d2-a64b-7f07985f484a",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-03"
+   ],
+   "attempts": 1,
+   "wait_s": 158.61601996421814,
+   "jct_s": 197.2333118915558,
+   "submitted": 1793249767.08444,
+   "finished": 1793249964.317752,
+   "accuracy": 0.5241
+  }
+ ],
+ "completed": 6,
+ "makespan_s": 200.67588090896606,
+ "jobs_per_hour": 107.63625355554588
+}

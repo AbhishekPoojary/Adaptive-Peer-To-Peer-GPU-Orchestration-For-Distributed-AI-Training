@@ -1,0 +1,541 @@
+{
+ "kind": "placement",
+ "label": "lab5",
+ "fleet": [
+  {
+   "name": "node-02",
+   "gpus": [],
+   "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+   "cores": 12,
+   "enrolled_by": null
+  },
+  {
+   "name": "node-03",
+   "gpus": [
+    "NVIDIA GeForce RTX 3050 Laptop GPU"
+   ],
+   "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+   "cores": 16,
+   "enrolled_by": "panchan330"
+  },
+  {
+   "name": "node-08",
+   "gpus": [
+    "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+   ],
+   "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+   "cores": 16,
+   "enrolled_by": "deekshu9191"
+  },
+  {
+   "name": "node-13",
+   "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+   ],
+   "cpu": "x86_64",
+   "cores": 4,
+   "enrolled_by": "panchan330"
+  },
+  {
+   "name": "node-14",
+   "gpus": [
+    "Tesla T4"
+   ],
+   "cpu": "x86_64",
+   "cores": 2,
+   "enrolled_by": "panchan330"
+  }
+ ],
+ "spec": {
+  "dataset": "cifar10",
+  "model": "small_cnn",
+  "epochs": 1,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "world_size": 1,
+  "sync_every": 1
+ },
+ "jobs": [
+  {
+   "rep": 0,
+   "id": "df02ff1e-c8b6-44c0-b5e8-5a793820eab6",
+   "state": "COMPLETED",
+   "scheduler": "adaptive",
+   "nodes": [
+    "node-13"
+   ],
+   "attempts": 1,
+   "wait_s": 0.7214658260345459,
+   "jct_s": 20.65211296081543,
+   "submitted": 1798032796.701384,
+   "finished": 1798032817.353497,
+   "accuracy": 0.473
+  },
+  {
+   "rep": 0,
+   "id": "8e3325ca-768a-4293-8e00-b23cf9dabef7",
+   "state": "COMPLETED",
+   "scheduler": "adaptive_no_speed",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 0.48116397857666016,
+   "jct_s": 24.731313943862915,
+   "submitted": 1798032817.650721,
+   "finished": 1798032842.382035,
+   "accuracy": 0.4799
+  },
+  {
+   "rep": 0,
+   "id": "51adc0b4-34af-4b28-9561-b620b4db1a09",
+   "state": "COMPLETED",
+   "scheduler": "least_loaded",
+   "nodes": [
+    "node-03"
+   ],
+   "attempts": 1,
+   "wait_s": 1.2797369956970215,
+   "jct_s": 25.942507028579712,
+   "submitted": 1798032849.054648,
+   "finished": 1798032874.997155,
+   "accuracy": 0.4488
+  },
+  {
+   "rep": 0,
+   "id": "9d77a4ab-1959-4215-ac3d-8ae91f409078",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-02"
+   ],
+   "attempts": 1,
+   "wait_s": 0.18641400337219238,
+   "jct_s": 91.77591896057129,
+   "submitted": 1798032881.262713,
+   "finished": 1798032973.038632,
+   "accuracy": 0.5908
+  },
+  {
+   "rep": 1,
+   "id": "8e336959-1b36-4aca-a489-c1c039bdc18c",
+   "state": "COMPLETED",
+   "scheduler": "adaptive",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 0.3233761787414551,
+   "jct_s": 26.70195198059082,
+   "submitted": 1798032974.541704,
+   "finished": 1798033001.243656,
+   "accuracy": 0.5023
+  },
+  {
+   "rep": 1,
+   "id": "c2026b4d-de06-4ebb-b6b6-e805c8c8b5b7",
+   "state": "COMPLETED",
+   "scheduler": "adaptive_no_speed",
+   "nodes": [
+    "node-13"
+   ],
+   "attempts": 1,
+   "wait_s": 0.9935479164123535,
+   "jct_s": 20.40135908126831,
+   "submitted": 1798033005.574563,
+   "finished": 1798033025.975922,
+   "accuracy": 0.5082
+  },
+  {
+   "rep": 1,
+   "id": "daa34fa3-2a6d-474c-9dde-5ea078733eb9",
+   "state": "COMPLETED",
+   "scheduler": "least_loaded",
+   "nodes": [
+    "node-03"
+   ],
+   "attempts": 1,
+   "wait_s": 0.9003088474273682,
+   "jct_s": 31.978169918060303,
+   "submitted": 1798033026.315299,
+   "finished": 1798033058.293469,
+   "accuracy": 0.5017
+  },
+  {
+   "rep": 1,
+   "id": "58151476-72a3-45ed-9eca-674467a25497",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-14"
+   ],
+   "attempts": 1,
+   "wait_s": 0.7372560501098633,
+   "jct_s": 18.304733991622925,
+   "submitted": 1798033067.41834,
+   "finished": 1798033085.723074,
+   "accuracy": 0.5268
+  },
+  {
+   "rep": 2,
+   "id": "d461f20d-2cc5-49f2-8c73-afdfff4c9fcf",
+   "state": "COMPLETED",
+   "scheduler": "adaptive",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 0.7182400226593018,
+   "jct_s": 27.128173112869263,
+   "submitted": 1798033088.137069,
+   "finished": 1798033115.265242,
+   "accuracy": 0.4795
+  },
+  {
+   "rep": 2,
+   "id": "2a0a102e-450a-4cc9-9496-2d3d2d017db6",
+   "state": "COMPLETED",
+   "scheduler": "adaptive_no_speed",
+   "nodes": [
+    "node-13"
+   ],
+   "attempts": 1,
+   "wait_s": 0.21164608001708984,
+   "jct_s": 19.616153955459595,
+   "submitted": 1798033119.873781,
+   "finished": 1798033139.489935,
+   "accuracy": 0.5186
+  },
+  {
+   "rep": 2,
+   "id": "9b44d114-e43c-48bb-8e43-cd00c118b131",
+   "state": "COMPLETED",
+   "scheduler": "least_loaded",
+   "nodes": [
+    "node-13"
+   ],
+   "attempts": 1,
+   "wait_s": 0.1321420669555664,
+   "jct_s": 19.777589082717896,
+   "submitted": 1798033140.60391,
+   "finished": 1798033160.381499,
+   "accuracy": 0.5354
+  },
+  {
+   "rep": 2,
+   "id": "52db8dba-1e0c-459f-8cf2-ae8f1532163a",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-02"
+   ],
+   "attempts": 1,
+   "wait_s": 0.7610580921173096,
+   "jct_s": 91.45352005958557,
+   "submitted": 1798033161.570734,
+   "finished": 1798033253.024254,
+   "accuracy": 0.5369
+  },
+  {
+   "rep": 3,
+   "id": "bf1e2ceb-a108-4e27-ad77-fb36b326428b",
+   "state": "COMPLETED",
+   "scheduler": "adaptive",
+   "nodes": [
+    "node-13"
+   ],
+   "attempts": 1,
+   "wait_s": 0.9205019474029541,
+   "jct_s": 20.62449884414673,
+   "submitted": 1798033253.950473,
+   "finished": 1798033274.574972,
+   "accuracy": 0.4518
+  },
+  {
+   "rep": 3,
+   "id": "ee571992-28af-423c-8531-288715fa1131",
+   "state": "COMPLETED",
+   "scheduler": "adaptive_no_speed",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 0.7286911010742188,
+   "jct_s": 25.79066801071167,
+   "submitted": 1798033274.813732,
+   "finished": 1798033300.6044,
+   "accuracy": 0.4705
+  },
+  {
+   "rep": 3,
+   "id": "2632286c-a7d9-44a7-a2ca-bc5952984ac9",
+   "state": "COMPLETED",
+   "scheduler": "least_loaded",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 1.397197961807251,
+   "jct_s": 26.191152811050415,
+   "submitted": 1798033305.873557,
+   "finished": 1798033332.06471,
+   "accuracy": 0.5117
+  },
+  {
+   "rep": 3,
+   "id": "38c4ee2a-3873-4985-a339-d300741d5194",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-03"
+   ],
+   "attempts": 1,
+   "wait_s": 0.4722859859466553,
+   "jct_s": 22.714663982391357,
+   "submitted": 1798033337.051241,
+   "finished": 1798033359.765905,
+   "accuracy": 0.5623
+  },
+  {
+   "rep": 4,
+   "id": "c5d39618-d6d4-4ef2-b0c3-832037488dfd",
+   "state": "COMPLETED",
+   "scheduler": "adaptive",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 0.22719097137451172,
+   "jct_s": 24.343194007873535,
+   "submitted": 1798033367.89076,
+   "finished": 1798033392.233954,
+   "accuracy": 0.4529
+  },
+  {
+   "rep": 4,
+   "id": "71e82b8f-ee38-4201-bcb4-06ca88266123",
+   "state": "COMPLETED",
+   "scheduler": "adaptive_no_speed",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 0.6637628078460693,
+   "jct_s": 25.984120845794678,
+   "submitted": 1798033398.81151,
+   "finished": 1798033424.795631,
+   "accuracy": 0.4798
+  },
+  {
+   "rep": 4,
+   "id": "a4d16400-5110-4629-9ffa-b6b903bdc55f",
+   "state": "COMPLETED",
+   "scheduler": "least_loaded",
+   "nodes": [
+    "node-03"
+   ],
+   "attempts": 1,
+   "wait_s": 1.0922341346740723,
+   "jct_s": 30.024821043014526,
+   "submitted": 1798033429.711118,
+   "finished": 1798033459.735939,
+   "accuracy": 0.5654
+  },
+  {
+   "rep": 4,
+   "id": "32023b20-f2c9-4241-8cda-ff2997c13ccd",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-14"
+   ],
+   "attempts": 1,
+   "wait_s": 0.36403608322143555,
+   "jct_s": 18.160233974456787,
+   "submitted": 1798033460.570297,
+   "finished": 1798033478.730531,
+   "accuracy": 0.5449
+  },
+  {
+   "rep": 5,
+   "id": "90e11ded-0a6d-46a1-bc4d-5fcb3587cc81",
+   "state": "COMPLETED",
+   "scheduler": "adaptive",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 0.8231000900268555,
+   "jct_s": 23.67459511756897,
+   "submitted": 1798033481.194058,
+   "finished": 1798033504.868653,
+   "accuracy": 0.4531
+  },
+  {
+   "rep": 5,
+   "id": "e56b7d23-a1ed-4852-871b-119d8a3052cc",
+   "state": "COMPLETED",
+   "scheduler": "adaptive_no_speed",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 1.1165499687194824,
+   "jct_s": 24.245080947875977,
+   "submitted": 1798033512.070523,
+   "finished": 1798033536.315604,
+   "accuracy": 0.4946
+  },
+  {
+   "rep": 5,
+   "id": "3b538842-da48-4bb8-95f5-ef6fe728ea9a",
+   "state": "COMPLETED",
+   "scheduler": "least_loaded",
+   "nodes": [
+    "node-03"
+   ],
+   "attempts": 1,
+   "wait_s": 1.4962148666381836,
+   "jct_s": 24.34694194793701,
+   "submitted": 1798033543.404535,
+   "finished": 1798033567.751477,
+   "accuracy": 0.5075
+  },
+  {
+   "rep": 5,
+   "id": "e639d9ab-96af-4ce9-a740-e211921f9ff8",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-02"
+   ],
+   "attempts": 1,
+   "wait_s": 0.36064815521240234,
+   "jct_s": 89.842609167099,
+   "submitted": 1798033574.778627,
+   "finished": 1798033664.621236,
+   "accuracy": 0.5626
+  },
+  {
+   "rep": 6,
+   "id": "f5d64b4c-54a6-4e88-8188-1e231d80608f",
+   "state": "COMPLETED",
+   "scheduler": "adaptive",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 0.2594320774078369,
+   "jct_s": 21.78351902961731,
+   "submitted": 1798033668.509744,
+   "finished": 1798033690.293263,
+   "accuracy": 0.4439
+  },
+  {
+   "rep": 6,
+   "id": "b38b5fd7-0034-481f-8ad0-d4705e3ab03f",
+   "state": "COMPLETED",
+   "scheduler": "adaptive_no_speed",
+   "nodes": [
+    "node-13"
+   ],
+   "attempts": 1,
+   "wait_s": 0.9344828128814697,
+   "jct_s": 20.35833978652954,
+   "submitted": 1798033699.834669,
+   "finished": 1798033720.193009,
+   "accuracy": 0.4808
+  },
+  {
+   "rep": 6,
+   "id": "e8163d1d-72ec-4c7d-99e1-bd809681c45c",
+   "state": "COMPLETED",
+   "scheduler": "least_loaded",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 1.176321029663086,
+   "jct_s": 23.2157621383667,
+   "submitted": 1798033720.659143,
+   "finished": 1798033743.874905,
+   "accuracy": 0.452
+  },
+  {
+   "rep": 6,
+   "id": "e5a99d65-bbb5-4e93-af0a-414a21ba18a5",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-14"
+   ],
+   "attempts": 1,
+   "wait_s": 1.1763739585876465,
+   "jct_s": 18.716909885406494,
+   "submitted": 1798033752.52477,
+   "finished": 1798033771.24168,
+   "accuracy": 0.4813
+  },
+  {
+   "rep": 7,
+   "id": "398f8f04-3bc8-4112-8b6c-1bda22e209cc",
+   "state": "COMPLETED",
+   "scheduler": "adaptive",
+   "nodes": [
+    "node-13"
+   ],
+   "attempts": 1,
+   "wait_s": 1.1928532123565674,
+   "jct_s": 20.59983515739441,
+   "submitted": 1798033773.284011,
+   "finished": 1798033793.883846,
+   "accuracy": 0.4393
+  },
+  {
+   "rep": 7,
+   "id": "d0ef120e-2abf-4957-85fb-37b510bb9cde",
+   "state": "COMPLETED",
+   "scheduler": "adaptive_no_speed",
+   "nodes": [
+    "node-13"
+   ],
+   "attempts": 1,
+   "wait_s": 1.0573489665985107,
+   "jct_s": 20.771538972854614,
+   "submitted": 1798033794.07005,
+   "finished": 1798033814.841589,
+   "accuracy": 0.4926
+  },
+  {
+   "rep": 7,
+   "id": "bfda9e39-05e5-4dab-afca-69fcca8321d6",
+   "state": "COMPLETED",
+   "scheduler": "least_loaded",
+   "nodes": [
+    "node-03"
+   ],
+   "attempts": 1,
+   "wait_s": 1.0744669437408447,
+   "jct_s": 31.677175045013428,
+   "submitted": 1798033825.077928,
+   "finished": 1798033856.755103,
+   "accuracy": 0.531
+  },
+  {
+   "rep": 7,
+   "id": "add12980-8f92-4ba8-b35c-08bc0a661fb1",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-02"
+   ],
+   "attempts": 1,
+   "wait_s": 0.33505702018737793,
+   "jct_s": 93.04277396202087,
+   "submitted": 1798033866.376702,
+   "finished": 1798033959.419476,
+   "accuracy": 0.5717
+  }
+ ]
+}

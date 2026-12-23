@@ -1,0 +1,5461 @@
+{
+ "note": "scheduler audit records fetched from GET /jobs/{id}/scheduling-decisions on 23 Dec 2026, after the runs",
+ "decisions": [
+  {
+   "run_file": "20261223T114503-scaling-mctlab-adaptive-r1.json",
+   "job": "8aac69e4-8016-4a46-b0c1-b265758feed3",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:43:06.710592Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.5744625461651185,
+     "d_score": 0.9855411768279824,
+     "c_score": 0.0,
+     "s_score": -0.08169195775112731,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 247.34903271281053,
+     "raw_samples_per_second": 8436.106,
+     "weighted_success": 10.742724705487454,
+     "weighted_failure": 1.9482169250837424,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.5494529828398516,
+     "d_score": 1.0,
+     "c_score": 0.25316443392247556,
+     "s_score": 0.203711451082624,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 249.77039650871802,
+     "raw_samples_per_second": 6300.384,
+     "weighted_success": 9.792344309935316,
+     "weighted_failure": 1.9482188015834856,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.5760000000000001,
+     "r_score": 0.4655743751720199,
+     "d_score": 0.0,
+     "c_score": 0.9286860549168064,
+     "s_score": 1.0391116797447866,
+     "raw_util": 14.4,
+     "raw_rtt_ewma_ms": 82.30422259536653,
+     "raw_samples_per_second": 601.612,
+     "weighted_success": 13.892400482044593,
+     "weighted_failure": 6.470802549127431,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114503-scaling-mctlab-adaptive-r1.json",
+   "job": "6af3822f-9b9d-4fc9-86af-bf4389698778",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:43:06.932096Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.5494526529985567,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.04945265299855672,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 249.77039650871802,
+     "raw_samples_per_second": 6300.384,
+     "weighted_success": 9.79232867756013,
+     "weighted_failure": 1.9482171156949963,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.5760000000000001,
+     "r_score": 0.46557417564537085,
+     "d_score": 0.0,
+     "c_score": 0.9045118519760066,
+     "s_score": 1.0149376763306357,
+     "raw_util": 14.4,
+     "raw_rtt_ewma_ms": 82.30422259536653,
+     "raw_samples_per_second": 601.612,
+     "weighted_success": 13.89237755996212,
+     "weighted_failure": 6.470792822297474,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114503-scaling-mctlab-adaptive-r1.json",
+   "job": "8fd5e330-0ea4-4278-afe0-8ec89993b886",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:43:28.491056Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.5756650810541464,
+     "d_score": 0.0,
+     "c_score": 0.2522027017149845,
+     "s_score": -0.3234623793391619,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.6831168317905,
+     "raw_samples_per_second": 6302.3099999999995,
+     "weighted_success": 10.790800002665598,
+     "weighted_failure": 1.9480531325756472,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.5979510411459485,
+     "d_score": 0.8254293031239189,
+     "c_score": 0.0,
+     "s_score": -0.18523638958398908,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 284.95458198798644,
+     "raw_samples_per_second": 8427.832,
+     "weighted_success": 11.740999677212404,
+     "weighted_failure": 1.9480512564037586,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114503-scaling-mctlab-adaptive-r1.json",
+   "job": "c1f94f6b-154e-4f18-bb29-0ae8bddbbbc3",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:43:28.491056Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.5979510411459485,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.5979510411459485,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 284.95458198798644,
+     "raw_samples_per_second": 8427.832,
+     "weighted_success": 11.740999677212404,
+     "weighted_failure": 1.9480512564037586,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114503-scaling-mctlab-adaptive-r1.json",
+   "job": "aded37f4-eeed-4899-a74a-a2cf1fcd9658",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:43:47.105008Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.6190091494453063,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.6190091494453063,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 244.76553022672078,
+     "raw_samples_per_second": 8396.256,
+     "weighted_success": 12.739383490258618,
+     "weighted_failure": 1.9479096925480408,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114503-scaling-mctlab-adaptive-r1.json",
+   "job": "5e672632-2769-4794-b88e-23d281484852",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:43:50.203414Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.599027063341585,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.599027063341585,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.88183183993368,
+     "raw_samples_per_second": 6289.444,
+     "weighted_success": 11.789080485140259,
+     "weighted_failure": 1.947888006361703,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114503-scaling-mctlab-adaptive-r1.json",
+   "job": "277d763a-0baf-43e8-a11d-2877c40e5b0e",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:44:05.700318Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.6379876786774711,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.6379876786774711,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.04474182283477,
+     "raw_samples_per_second": 8386.908,
+     "weighted_success": 13.73763234310432,
+     "weighted_failure": 1.947768294206125,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114503-scaling-mctlab-adaptive-r1.json",
+   "job": "9f2f7fef-0b7e-4160-8b7b-de2bf18b3e26",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:44:11.945761Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.6199732030728569,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.6199732030728569,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 247.28946664535408,
+     "raw_samples_per_second": 6270.338000000001,
+     "weighted_success": 12.787187080496453,
+     "weighted_failure": 1.947722679567308,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114503-scaling-mctlab-adaptive-r1.json",
+   "job": "5960dcd8-2176-474d-bdbd-8cbf071288d9",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:43:08.163077Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.4655730673882226,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.4655730673882226,
+     "raw_util": 25.7,
+     "raw_rtt_ewma_ms": 81.68574587202767,
+     "raw_samples_per_second": 601.612,
+     "weighted_success": 13.892250241785185,
+     "weighted_failure": 6.470738795694134,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114503-scaling-mctlab-adaptive-r1.json",
+   "job": "5fcf6efb-813a-4d32-8afc-4bb0b51f46cc",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:44:24.324739Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.6551767452166745,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.6551767452166745,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.10066574679962,
+     "raw_samples_per_second": 8326.988000000001,
+     "weighted_success": 14.735722030823691,
+     "weighted_failure": 1.947626692283531,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114503-scaling-mctlab-adaptive-r1.json",
+   "job": "4363f12c-b6c2-4079-8f95-245c176e2ae0",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:44:33.595851Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.6388556188212926,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.6388556188212926,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.4893485074337,
+     "raw_samples_per_second": 6260.068,
+     "weighted_success": 13.785135234106644,
+     "weighted_failure": 1.9475580971599622,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114503-scaling-mctlab-adaptive-r1.json",
+   "job": "4786c671-bf57-457f-b2f9-47e9143c7fdc",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:44:42.999504Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.6708160250750576,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.17081602507505755,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.68969025045394,
+     "raw_samples_per_second": 8334.066,
+     "weighted_success": 15.733659372941322,
+     "weighted_failure": 1.947484728954624,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.48509770886369197,
+     "d_score": 0.0,
+     "c_score": 0.9274891751517207,
+     "s_score": 1.4423914662880288,
+     "raw_util": 50.3,
+     "raw_rtt_ewma_ms": 130.195415389225,
+     "raw_samples_per_second": 604.3100000000001,
+     "weighted_success": 14.882434882002578,
+     "weighted_failure": 6.4665780933687556,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114712-scaling-mctlab-adaptive_no_defer-r1.json",
+   "job": "3e9c2cc5-91d0-40af-9ad6-a477b68b9913",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:45:05.188985Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.6850997917505085,
+     "d_score": 0.8899210592739215,
+     "c_score": 0.0,
+     "s_score": -0.24013926211354775,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.321706278647,
+     "raw_samples_per_second": 8320.547999999999,
+     "weighted_success": 16.73099686090939,
+     "weighted_failure": 1.94731607521745,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.6559477835323274,
+     "d_score": 1.0,
+     "c_score": 0.2496883618723189,
+     "s_score": 0.0937405783399915,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 254.79348866841693,
+     "raw_samples_per_second": 6243.004,
+     "weighted_success": 14.781800977954166,
+     "weighted_failure": 1.9473179499344317,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.37200000000000005,
+     "r_score": 0.48507757349298497,
+     "d_score": 0.0,
+     "c_score": 0.9273713702510941,
+     "s_score": 0.8142937967581092,
+     "raw_util": 9.3,
+     "raw_rtt_ewma_ms": 123.326177170738,
+     "raw_samples_per_second": 604.3100000000001,
+     "weighted_success": 14.87996378726894,
+     "weighted_failure": 6.4656050340709905,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114712-scaling-mctlab-adaptive_no_defer-r1.json",
+   "job": "67e436f9-d00c-4ca1-9384-05f56d9e2e4f",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:45:05.354539Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.6559475533044261,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.1559475533044261,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 254.79348866841693,
+     "raw_samples_per_second": 6243.004,
+     "weighted_success": 14.781782673708502,
+     "weighted_failure": 1.9473166917577605,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.37200000000000005,
+     "r_score": 0.48507742326318753,
+     "d_score": 0.0,
+     "c_score": 0.9032020482447232,
+     "s_score": 0.7901246249815357,
+     "raw_util": 9.3,
+     "raw_rtt_ewma_ms": 123.326177170738,
+     "raw_samples_per_second": 604.3100000000001,
+     "weighted_success": 14.879945352648718,
+     "weighted_failure": 6.465597774948804,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114712-scaling-mctlab-adaptive_no_defer-r1.json",
+   "job": "8fb65735-92ac-4f08-af4b-a9a67afbce9c",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:45:05.524862Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.4850772686739429,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.4850772686739429,
+     "raw_util": 9.3,
+     "raw_rtt_ewma_ms": 123.326177170738,
+     "raw_samples_per_second": 604.3100000000001,
+     "weighted_success": 14.879926383116906,
+     "weighted_failure": 6.465590305190946,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114712-scaling-mctlab-adaptive_no_defer-r1.json",
+   "job": "1eb95464-0e69-4d97-a274-6f9e86398d41",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:45:22.691120Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.6982062072111013,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.6982062072111013,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.18537315297087,
+     "raw_samples_per_second": 8346.216,
+     "weighted_success": 17.728788277331795,
+     "weighted_failure": 1.9471830749540202,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114712-scaling-mctlab-adaptive_no_defer-r1.json",
+   "job": "e10edf9a-d576-49b5-9390-15a661e96447",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:45:28.885473Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.671513604686954,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.671513604686954,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 245.22437305093575,
+     "raw_samples_per_second": 6216.714,
+     "weighted_success": 15.779157624752479,
+     "weighted_failure": 1.9471378766703675,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114712-scaling-mctlab-adaptive_no_defer-r1.json",
+   "job": "0b4d21cc-3164-4c49-a829-ae7d659f7a8c",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:45:44.379025Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.7102636206807956,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7102636206807956,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.92744742722527,
+     "raw_samples_per_second": 8293.024000000001,
+     "weighted_success": 18.72585595002636,
+     "weighted_failure": 1.947018284930855,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114712-scaling-mctlab-adaptive_no_defer-r1.json",
+   "job": "541abbc6-5e52-4d05-be6b-c4c9ffa92e28",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:45:50.642519Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.6857403677906125,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.6857403677906125,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 244.8449791103355,
+     "raw_samples_per_second": 6194.626,
+     "weighted_success": 16.776565076785598,
+     "weighted_failure": 1.946972573150497,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114712-scaling-mctlab-adaptive_no_defer-r1.json",
+   "job": "893e5c4f-de89-435b-aca7-f6d37947f4a8",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:46:03.016067Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.7214008136625725,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7214008136625725,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.97123588303455,
+     "raw_samples_per_second": 8325.502,
+     "weighted_success": 19.723195683901064,
+     "weighted_failure": 1.9468766987497053,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114712-scaling-mctlab-adaptive_no_defer-r1.json",
+   "job": "7c057ee3-8504-47ff-8e7b-9f0f4cf53cc6",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:46:12.291056Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.6987906706978907,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.6987906706978907,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.99847117460132,
+     "raw_samples_per_second": 6173.848,
+     "weighted_success": 17.773819081874024,
+     "weighted_failure": 1.946808120900992,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114712-scaling-mctlab-adaptive_no_defer-r1.json",
+   "job": "689fc528-daa6-4bff-b2ab-4da1097e11ca",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:46:24.717300Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.7317119022854371,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7317119022854371,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.93102784372334,
+     "raw_samples_per_second": 8311.402,
+     "weighted_success": 20.719913985464768,
+     "weighted_failure": 1.9467118647068555,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114712-scaling-mctlab-adaptive_no_defer-r1.json",
+   "job": "32c2083d-f051-49c7-ac2b-bea332b0e4ee",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:46:33.985631Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7108034899376002,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7108034899376002,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 244.0241909099892,
+     "raw_samples_per_second": 6154.404,
+     "weighted_success": 18.77088414311895,
+     "weighted_failure": 1.9466433478338638,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T114712-scaling-mctlab-adaptive_no_defer-r1.json",
+   "job": "b1a4f797-a3e2-4ddc-b360-1ed3c13052ec",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:46:46.389158Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.7412884337242249,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.24128843372422493,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.30177968689821,
+     "raw_samples_per_second": 8267.604000000001,
+     "weighted_success": 21.716463594768758,
+     "weighted_failure": 1.9465472859245376,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.5032656176310261,
+     "d_score": 0.0,
+     "c_score": 0.9283221596002905,
+     "s_score": 1.4250565419692645,
+     "raw_util": 52.2,
+     "raw_rtt_ewma_ms": 114.77857066448422,
+     "raw_samples_per_second": 592.604,
+     "weighted_success": 15.868692147011645,
+     "weighted_failure": 6.461169451545363,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115030-scaling-mctlab-adaptive_no_defer-r2.json",
+   "job": "2e053ceb-30aa-47b2-aaca-8895684d8e60",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:47:13.915797Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.7501989414864335,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7501989414864335,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.23020750963093,
+     "raw_samples_per_second": 8244.658,
+     "weighted_success": 22.711808379739466,
+     "weighted_failure": 1.946338272085033,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7218746513002785,
+     "d_score": 0.02347500739667055,
+     "c_score": 0.25622578886838,
+     "s_score": -0.45391135873356325,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 244.40395787946446,
+     "raw_samples_per_second": 6132.164,
+     "weighted_success": 19.765037559276355,
+     "weighted_failure": 1.9463401448669646,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.5032405336850833,
+     "d_score": 0.9195058982258013,
+     "c_score": 0.9281226704612854,
+     "s_score": 1.8846350858891028,
+     "raw_util": 30.1,
+     "raw_rtt_ewma_ms": 289.205502420921,
+     "raw_samples_per_second": 592.604,
+     "weighted_success": 15.865408885329662,
+     "weighted_failure": 6.4599635318705335,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115030-scaling-mctlab-adaptive_no_defer-r2.json",
+   "job": "ff974d2d-598f-448f-99c9-2a19c20e1c09",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:47:14.086582Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7218744378689418,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7218744378689418,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 244.23858868543988,
+     "raw_samples_per_second": 6132.164,
+     "weighted_success": 19.765011855246115,
+     "weighted_failure": 1.946338848586282,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.5032403780942105,
+     "d_score": 0.8993382747096222,
+     "c_score": 0.9033613582415604,
+     "s_score": 1.849790117502161,
+     "raw_util": 30.1,
+     "raw_rtt_ewma_ms": 289.205502420921,
+     "raw_samples_per_second": 592.604,
+     "weighted_success": 15.865388522944654,
+     "weighted_failure": 6.459956052905076,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115030-scaling-mctlab-adaptive_no_defer-r2.json",
+   "job": "a0708cae-ff40-4d0b-bef2-e5b2f6ed33f1",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:47:14.263869Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.5032402165672917,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.5032402165672917,
+     "raw_util": 30.1,
+     "raw_rtt_ewma_ms": 289.205502420921,
+     "raw_samples_per_second": 592.604,
+     "weighted_success": 15.865367383741189,
+     "weighted_failure": 6.459948288619485,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115030-scaling-mctlab-adaptive_no_defer-r2.json",
+   "job": "ebcf5831-1bea-4d3a-b017-95bfd843b2b0",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:47:35.198446Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.7585238578009388,
+     "d_score": 0.03559465940874475,
+     "c_score": 0.0,
+     "s_score": -0.7407265280965664,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 246.05598130291418,
+     "raw_samples_per_second": 8275.064,
+     "weighted_success": 23.708080311720135,
+     "weighted_failure": 1.9461767091284128,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7321532555690452,
+     "d_score": 0.0,
+     "c_score": 0.26238129396944854,
+     "s_score": -0.46977196159959667,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 244.27624833247694,
+     "raw_samples_per_second": 6103.842,
+     "weighted_success": 20.761832906765814,
+     "weighted_failure": 1.946178581590615,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115030-scaling-mctlab-adaptive_no_defer-r2.json",
+   "job": "23e78e97-7747-495c-b027-5100355588ec",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:47:35.198446Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7321532555690452,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7321532555690452,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 244.27624833247694,
+     "raw_samples_per_second": 6103.842,
+     "weighted_success": 20.761832906765814,
+     "weighted_failure": 1.946178581590615,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115030-scaling-mctlab-adaptive_no_defer-r2.json",
+   "job": "f3b16437-e102-4b1c-9686-a06f2aecf741",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:47:56.870486Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.7663119258829084,
+     "d_score": 0.0018967721188857922,
+     "c_score": 0.0,
+     "s_score": -0.7653635398234655,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.8871495987977,
+     "raw_samples_per_second": 8272.84,
+     "weighted_success": 24.7041103967679,
+     "weighted_failure": 1.9460122182484465,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 1.0,
+     "r_score": 0.7417001247139196,
+     "d_score": 0.0,
+     "c_score": 0.2643520242141757,
+     "s_score": 0.5226518995002561,
+     "raw_util": 25.0,
+     "raw_rtt_ewma_ms": 242.7923109928534,
+     "raw_samples_per_second": 6085.897999999999,
+     "weighted_success": 21.758390677218568,
+     "weighted_failure": 1.9460140903851246,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115030-scaling-mctlab-adaptive_no_defer-r2.json",
+   "job": "32d007f9-1676-465a-859c-564f48513926",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:47:56.870486Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7417001247139196,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7417001247139196,
+     "raw_util": 25.0,
+     "raw_rtt_ewma_ms": 242.7923109928534,
+     "raw_samples_per_second": 6085.897999999999,
+     "weighted_success": 21.758390677218568,
+     "weighted_failure": 1.9460140903851246,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115030-scaling-mctlab-adaptive_no_defer-r2.json",
+   "job": "7b3b97be-73ad-4de2-907c-29ba79546558",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:48:18.617505Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.7736136224823801,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7736136224823801,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.93788429946144,
+     "raw_samples_per_second": 8270.328,
+     "weighted_success": 25.69995347734453,
+     "weighted_failure": 1.9458471829422137,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7505907808862974,
+     "d_score": 0.04844153190267491,
+     "c_score": 0.265839516884941,
+     "s_score": -0.4605304980500189,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 246.3599608945952,
+     "raw_samples_per_second": 6071.748,
+     "weighted_success": 22.754760658504566,
+     "weighted_failure": 1.9458490547522909,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115030-scaling-mctlab-adaptive_no_defer-r2.json",
+   "job": "680ff7fb-4c65-4a44-9cbc-f6329b34bd71",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:48:18.617505Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7505907808862974,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7505907808862974,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 246.3599608945952,
+     "raw_samples_per_second": 6071.748,
+     "weighted_success": 22.754760658504566,
+     "weighted_failure": 1.9458490547522909,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115030-scaling-mctlab-adaptive_no_defer-r2.json",
+   "job": "347c71a0-8a48-4ed7-90f9-103fb6c3ec75",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:48:40.319697Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.7804731766326748,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7804731766326748,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.86353574473253,
+     "raw_samples_per_second": 8257.189999999999,
+     "weighted_success": 26.695638183719385,
+     "weighted_failure": 1.9456825196752972,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.758890549250037,
+     "d_score": 0.007352927971605822,
+     "c_score": 0.26759999467131046,
+     "s_score": -0.4876140905929236,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.23118214331282,
+     "raw_samples_per_second": 6047.566000000001,
+     "weighted_success": 23.750963257600226,
+     "weighted_failure": 1.9456843911595094,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115030-scaling-mctlab-adaptive_no_defer-r2.json",
+   "job": "a00fcab0-fbef-4d1c-9018-977fd8dc8ea8",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:48:40.319697Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.758890549250037,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.758890549250037,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.23118214331282,
+     "raw_samples_per_second": 6047.566000000001,
+     "weighted_success": 23.750963257600226,
+     "weighted_failure": 1.9456843911595094,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115030-scaling-mctlab-adaptive_no_defer-r2.json",
+   "job": "90535f7f-8181-4554-8d77-13d076085e8a",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:48:52.681239Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.5202260958409557,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.5202260958409557,
+     "raw_util": 32.0,
+     "raw_rtt_ewma_ms": 151.04715587391846,
+     "raw_samples_per_second": 591.0559999999999,
+     "weighted_success": 16.85361763724605,
+     "weighted_failure": 6.455639094477632,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115243-scaling-mctlab-adaptive-r2.json",
+   "job": "13df8793-1cda-4b0b-b557-f4085aeb92bf",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:50:32.087966Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.7868345116662947,
+     "d_score": 0.9708887170280998,
+     "c_score": 0.0,
+     "s_score": -0.3013901531522448,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.98730767240255,
+     "raw_samples_per_second": 8262.936,
+     "weighted_success": 27.671852691612344,
+     "weighted_failure": 1.9448349378918528,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7665553280714106,
+     "d_score": 1.0,
+     "c_score": 0.27149429694239435,
+     "s_score": 0.004938968870983773,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 244.0338963393388,
+     "raw_samples_per_second": 6019.596,
+     "weighted_success": 24.7298382168685,
+     "weighted_failure": 1.94483680769872,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.5361140868062557,
+     "d_score": 0.0,
+     "c_score": 0.9289071100151326,
+     "s_score": 1.3927930232088768,
+     "raw_util": 45.5,
+     "raw_rtt_ewma_ms": 139.3807050019118,
+     "raw_samples_per_second": 587.436,
+     "weighted_success": 17.84091679031026,
+     "weighted_failure": 6.451289942190075,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115243-scaling-mctlab-adaptive-r2.json",
+   "job": "b5157d09-f597-4aaa-8b52-504b7b38b488",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:50:32.267755Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7665551265694965,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.26655512656949654,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 244.0338963393388,
+     "raw_samples_per_second": 6019.596,
+     "weighted_success": 24.729803982026578,
+     "weighted_failure": 1.9448354445904483,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.5361139229663516,
+     "d_score": 0.0,
+     "c_score": 0.9024127200562961,
+     "s_score": 1.3662987970899445,
+     "raw_util": 45.5,
+     "raw_rtt_ewma_ms": 139.3807050019118,
+     "raw_samples_per_second": 587.436,
+     "weighted_success": 17.840892494058476,
+     "weighted_failure": 6.451282077659025,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115243-scaling-mctlab-adaptive-r2.json",
+   "job": "9df8d9a1-d3b1-4bd4-baef-1938e42f0030",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:50:50.305363Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.7929316192507191,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7929316192507191,
+     "raw_util": 9.0,
+     "raw_rtt_ewma_ms": 240.84956647696012,
+     "raw_samples_per_second": 8237.032,
+     "weighted_success": 28.667952649422386,
+     "weighted_failure": 1.9446968600956192,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115243-scaling-mctlab-adaptive-r2.json",
+   "job": "335355b1-45a9-4ba8-95a6-0adbaa6a8a43",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:50:53.400998Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7738444052382344,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7738444052382344,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.31588084813933,
+     "raw_samples_per_second": 6041.476000000001,
+     "weighted_success": 25.72577003773027,
+     "weighted_failure": 1.944675270239172,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115243-scaling-mctlab-adaptive-r2.json",
+   "job": "31c1da89-d4ed-44c8-9bd4-b8936256410c",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:51:11.958001Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.798686316544159,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.798686316544159,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.76563454337563,
+     "raw_samples_per_second": 8253.288,
+     "weighted_success": 29.663128970450018,
+     "weighted_failure": 1.9445327727613648,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115243-scaling-mctlab-adaptive-r2.json",
+   "job": "049d4316-83de-4e62-9a9c-96ad918055d6",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:51:15.070558Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7806920166105343,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7806920166105343,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.56019890396834,
+     "raw_samples_per_second": 6050.234,
+     "weighted_success": 26.721469962799098,
+     "weighted_failure": 1.9445110566802093,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115243-scaling-mctlab-adaptive-r2.json",
+   "job": "9b4584fd-9b5b-46a6-9d55-aa39f8482480",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:51:33.630203Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.804129694273881,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.804129694273881,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.89343346344216,
+     "raw_samples_per_second": 8266.496000000001,
+     "weighted_success": 30.65812216719491,
+     "weighted_failure": 1.9443685671005697,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115243-scaling-mctlab-adaptive-r2.json",
+   "job": "489b7aee-fae9-48ea-bf7d-2d278c6387e5",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:51:36.863643Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7871370894824494,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.7871370894824494,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.57676790044138,
+     "raw_samples_per_second": 6056.09,
+     "weighted_success": 27.71696130643026,
+     "weighted_failure": 1.9443459386831545,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115243-scaling-mctlab-adaptive-r2.json",
+   "job": "ff96b937-f9da-47ce-81a8-ceca1972e0a3",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:51:52.430985Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.809289109497463,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.809289109497463,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.36756450174965,
+     "raw_samples_per_second": 8301.65,
+     "weighted_success": 31.653642060583852,
+     "weighted_failure": 1.9442261377029832,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115243-scaling-mctlab-adaptive-r2.json",
+   "job": "eaab5ce3-ee61-455d-9013-f6ec6bd58fcb",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:50:33.827316Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.5361125020524175,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.5361125020524175,
+     "raw_util": 25.7,
+     "raw_rtt_ewma_ms": 130.6758810921065,
+     "raw_samples_per_second": 587.436,
+     "weighted_success": 17.840681785025154,
+     "weighted_failure": 6.451213872581574,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115243-scaling-mctlab-adaptive-r2.json",
+   "job": "11ad9872-d03d-4114-b33d-c9a79714c46f",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:51:58.633006Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.793214265603051,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.793214265603051,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 244.84187557668366,
+     "raw_samples_per_second": 6061.428,
+     "weighted_success": 28.712289899745805,
+     "weighted_failure": 1.9441810288379766,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115243-scaling-mctlab-adaptive-r2.json",
+   "job": "0a392766-3344-4ae3-8f07-cc9dbde9bc4e",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:52:14.135825Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8141809138645991,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.3141809138645991,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 281.34567877999336,
+     "raw_samples_per_second": 8318.01,
+     "weighted_success": 32.648284605003504,
+     "weighted_failure": 1.9440617347493157,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.316,
+     "r_score": 0.5510031479965242,
+     "d_score": 0.0,
+     "c_score": 0.9291477168216917,
+     "s_score": 0.6941445688251675,
+     "raw_util": 7.9,
+     "raw_rtt_ewma_ms": 111.23788798825564,
+     "raw_samples_per_second": 589.35,
+     "weighted_success": 18.8270631283783,
+     "weighted_failure": 6.446828893656469,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115451-scaling-mctlab-adaptive-r3.json",
+   "job": "94adce49-a578-4248-98be-f2feec2709cb",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:52:45.260807Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8188190437033345,
+     "d_score": 0.9990962485662712,
+     "c_score": 0.0,
+     "s_score": -0.31927091942019886,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.79549261437933,
+     "raw_samples_per_second": 8315.094000000001,
+     "weighted_success": 33.640276475129255,
+     "weighted_failure": 1.9438260398242013,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7989289503506403,
+     "d_score": 1.0,
+     "c_score": 0.27106680934695404,
+     "s_score": -0.027862141003686225,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.92282400469986,
+     "raw_samples_per_second": 6061.147999999999,
+     "weighted_success": 29.701717776921733,
+     "weighted_failure": 1.943827907634482,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.5509748831973702,
+     "d_score": 0.0,
+     "c_score": 0.9291228698076053,
+     "s_score": 1.378147986610235,
+     "raw_util": 31.0,
+     "raw_rtt_ewma_ms": 102.03077607159017,
+     "raw_samples_per_second": 589.35,
+     "weighted_success": 18.822612414876854,
+     "weighted_failure": 6.445469035629237,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115451-scaling-mctlab-adaptive-r3.json",
+   "job": "ee152a61-6d3b-4742-9f55-2768f2eddabf",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:52:45.467269Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.7989287412247099,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.2989287412247099,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.92282400469986,
+     "raw_samples_per_second": 6061.147999999999,
+     "weighted_success": 29.701670073645214,
+     "weighted_failure": 1.9438263389589063,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.5509746950471128,
+     "d_score": 0.0,
+     "c_score": 0.9027659446692277,
+     "s_score": 1.351791249622115,
+     "raw_util": 31.0,
+     "raw_rtt_ewma_ms": 102.03077607159017,
+     "raw_samples_per_second": 589.35,
+     "weighted_success": 18.822582793060658,
+     "weighted_failure": 6.445459985065881,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115451-scaling-mctlab-adaptive-r3.json",
+   "job": "030471cd-163f-4ab3-9c03-5904df7495ed",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:53:02.736438Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8232434006453095,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8232434006453095,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.26469994977168,
+     "raw_samples_per_second": 8302.454,
+     "weighted_success": 34.63569857886956,
+     "weighted_failure": 1.9436937181173417,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115451-scaling-mctlab-adaptive-r3.json",
+   "job": "ecba47d8-eebc-40df-a25d-e099d59d0836",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:53:08.925256Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8043583145506455,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8043583145506455,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.87957934213142,
+     "raw_samples_per_second": 6027.46,
+     "weighted_success": 30.696246543385662,
+     "weighted_failure": 1.9436487329977585,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115451-scaling-mctlab-adaptive-r3.json",
+   "job": "347d510d-02c0-429e-a56a-0eebadd7df05",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:53:21.305450Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8274557879036013,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8274557879036013,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.86358452408524,
+     "raw_samples_per_second": 8238.164,
+     "weighted_success": 35.63068813914379,
+     "weighted_failure": 1.9435531450997718,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115451-scaling-mctlab-adaptive-r3.json",
+   "job": "d827c852-80ee-4a44-97a0-995671f9b2b2",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:53:30.594806Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8095039826215904,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8095039826215904,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 244.6970134208314,
+     "raw_samples_per_second": 5984.758,
+     "weighted_success": 31.69108081449098,
+     "weighted_failure": 1.9434846991919394,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115451-scaling-mctlab-adaptive-r3.json",
+   "job": "586d2320-3caf-40b0-8aa3-1cb08c2fcc3d",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:53:39.899106Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8314719188996329,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8314719188996329,
+     "raw_util": 4.0,
+     "raw_rtt_ewma_ms": 241.26839637790053,
+     "raw_samples_per_second": 8248.02,
+     "weighted_success": 36.62552270305571,
+     "weighted_failure": 1.9434124068202685,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115451-scaling-mctlab-adaptive-r3.json",
+   "job": "445fd11b-9cb4-49bf-b402-a5d21dc484f5",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:53:55.397996Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8143828334643993,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8143828334643993,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.5695600479583,
+     "raw_samples_per_second": 5912.411999999999,
+     "weighted_success": 32.68495252385642,
+     "weighted_failure": 1.9432969783978946,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115451-scaling-mctlab-adaptive-r3.json",
+   "job": "d7804059-bf17-40c7-9992-8b2bae619834",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:53:58.497686Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8353051919930761,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8353051919930761,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.68900681166434,
+     "raw_samples_per_second": 8187.044,
+     "weighted_success": 37.62020624008026,
+     "weighted_failure": 1.943271653277407,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115451-scaling-mctlab-adaptive-r3.json",
+   "job": "0aaa360a-65b1-46ea-b64a-2e3968ff38b0",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:52:46.925601Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.5509733700323346,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.5509733700323346,
+     "raw_util": 11.7,
+     "raw_rtt_ewma_ms": 107.85732414543476,
+     "raw_samples_per_second": 589.35,
+     "weighted_success": 18.822374188643362,
+     "weighted_failure": 6.445396248680402,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115451-scaling-mctlab-adaptive-r3.json",
+   "job": "0bd63a40-f7b5-49cb-b1b8-8dc735564889",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:54:20.319067Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8389650906978092,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.3389650906978092,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.53171266327527,
+     "raw_samples_per_second": 8221.364,
+     "weighted_success": 38.61377553353816,
+     "weighted_failure": 1.9431065354316783,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.819017742041492,
+     "d_score": 0.9973957783019523,
+     "c_score": 0.2913241647006506,
+     "s_score": -0.02899568818986531,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.26347913785742,
+     "raw_samples_per_second": 5826.282,
+     "weighted_success": 33.67860715444365,
+     "weighted_failure": 1.9431084018180762,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.672,
+     "r_score": 0.5649656423015139,
+     "d_score": 0.0,
+     "c_score": 0.9280406511620213,
+     "s_score": 1.0350750088605074,
+     "raw_util": 16.8,
+     "raw_rtt_ewma_ms": 139.5322154933786,
+     "raw_samples_per_second": 591.604,
+     "weighted_success": 19.80900179096975,
+     "weighted_failure": 6.441317805714863,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115451-scaling-mctlab-adaptive-r3.json",
+   "job": "4abd810a-66ff-4f3d-93fb-a156ece7c446",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T11:54:20.319067Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.819017742041492,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.319017742041492,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.26347913785742,
+     "raw_samples_per_second": 5826.282,
+     "weighted_success": 33.67860715444365,
+     "weighted_failure": 1.9431084018180762,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.672,
+     "r_score": 0.5649656423015139,
+     "d_score": 0.0,
+     "c_score": 0.8984594291865722,
+     "s_score": 1.0054937868850584,
+     "raw_util": 16.8,
+     "raw_rtt_ewma_ms": 139.5322154933786,
+     "raw_samples_per_second": 591.604,
+     "weighted_success": 19.80900179096975,
+     "weighted_failure": 6.441317805714863,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115809-scaling-mctlab-adaptive_no_defer-r3.json",
+   "job": "a545387a-a50d-4ee8-8e94-dd13bcb2102d",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:54:52.671037Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8424567939074339,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.3424567939074339,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 248.0855656424139,
+     "raw_samples_per_second": 8172.1179999999995,
+     "weighted_success": 39.60389666592066,
+     "weighted_failure": 1.9428617882318076,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.823419749795618,
+     "d_score": 0.9433957769511864,
+     "c_score": 0.2973008955573083,
+     "s_score": -0.054420965762716544,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.05056854074866,
+     "raw_samples_per_second": 5742.54,
+     "weighted_success": 34.67004894245026,
+     "weighted_failure": 1.9428636541338564,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.608,
+     "r_score": 0.5649364032824201,
+     "d_score": 0.0,
+     "c_score": 0.9276070169324525,
+     "s_score": 0.9706706136500324,
+     "raw_util": 15.2,
+     "raw_rtt_ewma_ms": 159.1346564969383,
+     "raw_samples_per_second": 591.604,
+     "weighted_success": 19.804120634549175,
+     "weighted_failure": 6.4399057199678955,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115809-scaling-mctlab-adaptive_no_defer-r3.json",
+   "job": "6ed0cf2f-538d-4ced-97ab-8d9a56e80b89",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:54:52.847533Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8234195881845602,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.3234195881845602,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.05056854074866,
+     "raw_samples_per_second": 5742.54,
+     "weighted_success": 34.670001278869435,
+     "weighted_failure": 1.9428623194087995,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.608,
+     "r_score": 0.5649362437985457,
+     "d_score": 0.0,
+     "c_score": 0.8969786888728681,
+     "s_score": 0.9400424450743224,
+     "raw_util": 15.2,
+     "raw_rtt_ewma_ms": 159.1346564969383,
+     "raw_samples_per_second": 591.604,
+     "weighted_success": 19.80409401529105,
+     "weighted_failure": 6.439898019195423,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115809-scaling-mctlab-adaptive_no_defer-r3.json",
+   "job": "17abc799-9f36-4e52-9e02-fb10cc330b95",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:54:53.027791Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.564936080879126,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.564936080879126,
+     "raw_util": 15.2,
+     "raw_rtt_ewma_ms": 159.1346564969383,
+     "raw_samples_per_second": 591.604,
+     "weighted_success": 19.804066822665735,
+     "weighted_failure": 6.439890152551677,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115809-scaling-mctlab-adaptive_no_defer-r3.json",
+   "job": "7c477140-acb9-402a-92a7-8ca72477e994",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:55:12.020547Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8458106468398487,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8458106468398487,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.30952212685872,
+     "raw_samples_per_second": 8205.818,
+     "weighted_success": 40.59789886977305,
+     "weighted_failure": 1.942715440276607,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115809-scaling-mctlab-adaptive_no_defer-r3.json",
+   "job": "a9fba3d2-8f07-4561-98e6-48f39a6b6c51",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:55:18.205863Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8276184590134477,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8276184590134477,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.58588144658313,
+     "raw_samples_per_second": 5665.404,
+     "weighted_success": 35.66313263904983,
+     "weighted_failure": 1.9426705260894033,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115809-scaling-mctlab-adaptive_no_defer-r3.json",
+   "job": "2a48200d-8aeb-46c7-bacd-0dd203271394",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:55:33.675526Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8490226579154272,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8490226579154272,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 285.96491006769315,
+     "raw_samples_per_second": 8201.972,
+     "weighted_success": 41.59100097951024,
+     "weighted_failure": 1.942551677108303,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115809-scaling-mctlab-adaptive_no_defer-r3.json",
+   "job": "a92c3d1e-a98d-4107-ae48-aa80f616d873",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:55:42.953276Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8316225820721223,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8316225820721223,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.35000802799624,
+     "raw_samples_per_second": 5596.5740000000005,
+     "weighted_success": 36.65624238566641,
+     "weighted_failure": 1.942483389877835,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115809-scaling-mctlab-adaptive_no_defer-r3.json",
+   "job": "bd314664-5059-48ce-86a4-30b05fd486a3",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:55:52.230525Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8521058217372239,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8521058217372239,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 245.4946832213313,
+     "raw_samples_per_second": 8201.192,
+     "weighted_success": 42.58495917720598,
+     "weighted_failure": 1.9424113821966915,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115809-scaling-mctlab-adaptive_no_defer-r3.json",
+   "job": "3b7dd3d7-cdbb-46cf-9e74-b5eefcf05d5d",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:56:04.667296Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8354472200537498,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8354472200537498,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.06499586267748,
+     "raw_samples_per_second": 5559.938,
+     "weighted_success": 37.6500287695619,
+     "weighted_failure": 1.9423192222093806,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115809-scaling-mctlab-adaptive_no_defer-r3.json",
+   "job": "095cdd84-dc47-4816-b575-0837f78a1af2",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:56:13.954905Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8550629603434564,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8550629603434564,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.4148586963131,
+     "raw_samples_per_second": 8203.678,
+     "weighted_success": 43.577694280001296,
+     "weighted_failure": 1.9422471482057198,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115809-scaling-mctlab-adaptive_no_defer-r3.json",
+   "job": "efd0e7cd-fe0a-490f-9859-abb7f70557c4",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:56:26.409547Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.12,
+     "r_score": 0.8391017314577677,
+     "d_score": 0.5989672931600546,
+     "c_score": 0.0,
+     "s_score": -0.4196180848777404,
+     "raw_util": 12.0,
+     "raw_rtt_ewma_ms": 243.49454438162525,
+     "raw_samples_per_second": 5542.11,
+     "weighted_success": 38.64363140491037,
+     "weighted_failure": 1.9421548697080784,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.5781011811356868,
+     "d_score": 0.0,
+     "c_score": 0.8911006818702624,
+     "s_score": 0.3129995007345756,
+     "raw_util": 9.0,
+     "raw_rtt_ewma_ms": 213.54617972362252,
+     "raw_samples_per_second": 603.5319999999999,
+     "weighted_success": 20.789965496948792,
+     "weighted_failure": 6.435816347729281,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T115809-scaling-mctlab-adaptive_no_defer-r3.json",
+   "job": "16d10d07-6a46-4213-a6dd-a46e955632f7",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:56:26.409547Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.5781011811356868,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.5781011811356868,
+     "raw_util": 9.0,
+     "raw_rtt_ewma_ms": 213.54617972362252,
+     "raw_samples_per_second": 603.5319999999999,
+     "weighted_success": 20.789965496948792,
+     "weighted_failure": 6.435816347729281,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120126-scaling-mctlab-adaptive_no_defer-r4.json",
+   "job": "afedee68-efe8-4a03-832a-756b165f810a",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:58:11.187288Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8578303613264058,
+     "d_score": 0.9952841758740416,
+     "c_score": 0.0,
+     "s_score": -0.36018827338938497,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.64414382576587,
+     "raw_samples_per_second": 8194.8,
+     "weighted_success": 44.53687756800015,
+     "weighted_failure": 1.9413613804451706,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8425277793254241,
+     "d_score": 1.0,
+     "c_score": 0.32364475032947726,
+     "s_score": -0.01888302899594685,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.12574657399452,
+     "raw_samples_per_second": 5542.596,
+     "weighted_success": 39.61134566367872,
+     "weighted_failure": 1.9413632433779466,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.5904952983214121,
+     "d_score": 0.0,
+     "c_score": 0.9257826914628788,
+     "s_score": 1.3352873931414666,
+     "raw_util": 49.7,
+     "raw_rtt_ewma_ms": 140.00091422970564,
+     "raw_samples_per_second": 608.196,
+     "weighted_success": 21.773233037639624,
+     "weighted_failure": 6.431249014390595,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120126-scaling-mctlab-adaptive_no_defer-r4.json",
+   "job": "dc6d1296-844b-4f0f-a784-6abb94f03be7",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:58:11.369238Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8425276266665506,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.34252762666655057,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.23689886498516,
+     "raw_samples_per_second": 5542.596,
+     "weighted_success": 39.611289188105076,
+     "weighted_failure": 1.941361866476203,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.5904951357583571,
+     "d_score": 0.0,
+     "c_score": 0.8902687477131654,
+     "s_score": 1.2997736119548082,
+     "raw_util": 49.7,
+     "raw_rtt_ewma_ms": 140.00091422970564,
+     "raw_samples_per_second": 608.196,
+     "weighted_success": 21.773202653299688,
+     "weighted_failure": 6.43124107027732,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120126-scaling-mctlab-adaptive_no_defer-r4.json",
+   "job": "55af8925-b03d-4f24-a1f8-e8fa80cf8714",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:58:11.549407Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.5904949751139963,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.5904949751139963,
+     "raw_util": 49.7,
+     "raw_rtt_ewma_ms": 140.00091422970564,
+     "raw_samples_per_second": 608.196,
+     "weighted_success": 21.773172627642605,
+     "weighted_failure": 6.431233219943185,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120126-scaling-mctlab-adaptive_no_defer-r4.json",
+   "job": "ae1ef658-b7a0-44c0-a652-4e7f2184412c",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:58:30.140714Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8605672316810322,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8605672316810322,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.9117329633075,
+     "raw_samples_per_second": 8214.136,
+     "weighted_success": 45.53025153403049,
+     "weighted_failure": 1.9412182536728813,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120126-scaling-mctlab-adaptive_no_defer-r4.json",
+   "job": "0eb2ea75-0cf0-49e0-841f-cfca33a40335",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:58:33.237292Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8458775564376182,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8458775564376182,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.1466514997079,
+     "raw_samples_per_second": 5639.244000000001,
+     "weighted_success": 40.60450854051794,
+     "weighted_failure": 1.9411967350399402,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120126-scaling-mctlab-adaptive_no_defer-r4.json",
+   "job": "2a262735-c9ea-4046-a92b-3de1ffd672bb",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:58:48.743280Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8632008267128896,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8632008267128896,
+     "raw_util": 20.0,
+     "raw_rtt_ewma_ms": 246.91259659281823,
+     "raw_samples_per_second": 8231.866,
+     "weighted_success": 46.52360626465986,
+     "weighted_failure": 1.9410777952515441,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120126-scaling-mctlab-adaptive_no_defer-r4.json",
+   "job": "ec0c97ef-7b5f-41f8-8643-7385bc5bcbb3",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:58:54.943944Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8490878264211759,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8490878264211759,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.83114577057734,
+     "raw_samples_per_second": 5724.304,
+     "weighted_success": 41.59759898087627,
+     "weighted_failure": 1.9410328447581588,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120126-scaling-mctlab-adaptive_no_defer-r4.json",
+   "job": "7240a960-83fd-428e-88a5-665d0d639eee",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:59:07.313876Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8657366428863764,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8657366428863764,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.51462794556602,
+     "raw_samples_per_second": 8293.062,
+     "weighted_success": 47.51682351275016,
+     "weighted_failure": 1.9409376012894755,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120126-scaling-mctlab-adaptive_no_defer-r4.json",
+   "job": "c70bcce2-c001-4a9a-a488-faef4f05ac6c",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:59:16.623252Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8521669360000639,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8521669360000639,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.29302695172876,
+     "raw_samples_per_second": 5798.008,
+     "weighted_success": 42.59053586874385,
+     "weighted_failure": 1.9408691922720926,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120126-scaling-mctlab-adaptive_no_defer-r4.json",
+   "job": "6bb5e2fb-1d81-418d-9139-24b34777453d",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:59:28.997966Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8681777606609284,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8681777606609284,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 239.805747454508,
+     "raw_samples_per_second": 8290.3,
+     "weighted_success": 48.508710674504016,
+     "weighted_failure": 1.9407739436153557,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120126-scaling-mctlab-adaptive_no_defer-r4.json",
+   "job": "69d93b54-39c1-400f-bce2-df78bd016b55",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:59:38.305470Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8551226987590242,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8551226987590242,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.7569870846349,
+     "raw_samples_per_second": 5838.92,
+     "weighted_success": 43.58329758131193,
+     "weighted_failure": 1.9407055493264487,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120126-scaling-mctlab-adaptive_no_defer-r4.json",
+   "job": "1b802a9b-6b6d-45d7-827a-e86a01b88d49",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T11:59:44.517179Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.6022027836702052,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.6022027836702052,
+     "raw_util": 62.7,
+     "raw_rtt_ewma_ms": 204.1432315229912,
+     "raw_samples_per_second": 608.47,
+     "weighted_success": 22.75768195623135,
+     "weighted_failure": 6.427183938945702,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120332-scaling-mctlab-adaptive-r4.json",
+   "job": "e6a063ef-5162-43a2-983f-5d2930229a03",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:01:28.487794Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8704617449315615,
+     "d_score": 0.9546509067227544,
+     "c_score": 0.0,
+     "s_score": -0.39313629157018426,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.832404649885,
+     "raw_samples_per_second": 8302.072,
+     "weighted_success": 49.46237652324339,
+     "weighted_failure": 1.939872522427267,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8578942498802316,
+     "d_score": 1.0,
+     "c_score": 0.29616124745726136,
+     "s_score": -0.061733002422970196,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 245.62439205422368,
+     "raw_samples_per_second": 5843.32,
+     "weighted_success": 44.54497416965906,
+     "weighted_failure": 1.9398743824136269,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.7120000000000001,
+     "r_score": 0.6132589387116522,
+     "d_score": 0.0,
+     "c_score": 0.9267084168867724,
+     "s_score": 1.0254494781751204,
+     "raw_util": 17.8,
+     "raw_rtt_ewma_ms": 162.00668042422416,
+     "raw_samples_per_second": 608.472,
+     "weighted_success": 23.73944461180003,
+     "weighted_failure": 6.42265894599573,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120332-scaling-mctlab-adaptive-r4.json",
+   "job": "f612f9c5-d4b8-4377-a24a-346ccc6d012b",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:01:28.671125Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8578941085835395,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.35789410858353954,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 245.62439205422368,
+     "raw_samples_per_second": 5843.32,
+     "weighted_success": 44.54491010962062,
+     "weighted_failure": 1.9398729997422577,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.7120000000000001,
+     "r_score": 0.6132587780051514,
+     "d_score": 0.0,
+     "c_score": 0.8958687869225029,
+     "s_score": 0.9946100089173516,
+     "raw_util": 17.8,
+     "raw_rtt_ewma_ms": 162.00668042422416,
+     "raw_samples_per_second": 608.472,
+     "weighted_success": 23.7394111592668,
+     "weighted_failure": 6.422650968594271,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120332-scaling-mctlab-adaptive-r4.json",
+   "job": "bc49bc0b-7d80-452c-8985-1b69a3ad55c2",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:01:48.275812Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8727368335769776,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8727368335769776,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.7421399482946,
+     "raw_samples_per_second": 8309.652,
+     "weighted_success": 50.45466562103246,
+     "weighted_failure": 1.9397233331344386,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120332-scaling-mctlab-adaptive-r4.json",
+   "job": "e7d6eed0-e33a-4425-92cc-961781bbce36",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:01:51.368839Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8606266280983056,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8606266280983056,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 244.06935321649595,
+     "raw_samples_per_second": 5850.82,
+     "weighted_success": 45.53696350755585,
+     "weighted_failure": 1.9397018721323511,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120332-scaling-mctlab-adaptive-r4.json",
+   "job": "fb42f9f4-3f9f-4251-a76d-8239cce43a1d",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:02:10.011519Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.87493190251342,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.87493190251342,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 238.9330905568528,
+     "raw_samples_per_second": 8309.652,
+     "weighted_success": 51.44602030586628,
+     "weighted_failure": 1.939559481057429,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120332-scaling-mctlab-adaptive-r4.json",
+   "job": "36eee4ce-1de8-4fbe-af42-22d95246f8e3",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:02:13.103629Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8632565485245387,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8632565485245387,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.28159364412159,
+     "raw_samples_per_second": 5858.886,
+     "weighted_success": 46.52918592685386,
+     "weighted_failure": 1.9395380335583603,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120332-scaling-mctlab-adaptive-r4.json",
+   "job": "7da69649-4cae-4e21-adb3-e42b3b200d02",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:02:31.654954Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8770524164893949,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8770524164893949,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 239.3810770146272,
+     "raw_samples_per_second": 8270.306,
+     "weighted_success": 52.43723847443014,
+     "weighted_failure": 1.9393963555054334,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120332-scaling-mctlab-adaptive-r4.json",
+   "job": "85c24969-2094-4c8b-950c-419c839c5d5d",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:02:34.753064Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8657889296284393,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8657889296284393,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.97559428391608,
+     "raw_samples_per_second": 5885.546,
+     "weighted_success": 47.521269238207566,
+     "weighted_failure": 1.9393748655710232,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120332-scaling-mctlab-adaptive-r4.json",
+   "job": "a9e687da-3abe-409b-a122-9a00ed3aa36e",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:02:50.230344Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8791040994590539,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8791040994590539,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.6131408862068,
+     "raw_samples_per_second": 8279.738000000001,
+     "weighted_success": 53.429566740340576,
+     "weighted_failure": 1.9392563809927408,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120332-scaling-mctlab-adaptive-r4.json",
+   "job": "e5c74f84-6e0b-41f3-b1d8-41318fb6d8af",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:01:30.350325Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.6132573063435757,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.6132573063435757,
+     "raw_util": 21.2,
+     "raw_rtt_ewma_ms": 136.1315657722103,
+     "raw_samples_per_second": 608.472,
+     "weighted_success": 23.739104822792743,
+     "weighted_failure": 6.422577916756379,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120332-scaling-mctlab-adaptive-r4.json",
+   "job": "9fd9fcb8-2fc3-4e26-8478-6ec7ba1ac74e",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:02:56.458856Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8682290058204818,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8682290058204818,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.80300419966665,
+     "raw_samples_per_second": 5935.546,
+     "weighted_success": 48.513165229564926,
+     "weighted_failure": 1.939211299266943,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120332-scaling-mctlab-adaptive-r4.json",
+   "job": "fde3ad31-b9ec-46e0-8bba-190f02b8e90a",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:03:08.852343Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.881088266544133,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.38108826654413297,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.9206469502961,
+     "raw_samples_per_second": 8330.282000000001,
+     "weighted_success": 54.42172963691982,
+     "weighted_failure": 1.939116061601824,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.6237282113557403,
+     "d_score": 0.0,
+     "c_score": 0.9272204710476788,
+     "s_score": 1.3034922596919385,
+     "raw_util": 59.0,
+     "raw_rtt_ewma_ms": 153.25864387561606,
+     "raw_samples_per_second": 606.274,
+     "weighted_success": 24.72110352443939,
+     "weighted_failure": 6.418294493408277,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120544-scaling-mctlab-adaptive-r5.json",
+   "job": "ae12dc9a-85d9-4ccf-b3f0-395fdf0220ae",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:03:36.722979Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8830021668496479,
+     "d_score": 0.3200151202500607,
+     "c_score": 0.0,
+     "s_score": -0.7229946067246176,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 260.83164517901895,
+     "raw_samples_per_second": 8318.797999999999,
+     "weighted_success": 55.40970641788051,
+     "weighted_failure": 1.9389061067411841,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8705685193216198,
+     "d_score": 0.0,
+     "c_score": 0.2801714863132869,
+     "s_score": -0.5903970330083329,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.675980955074,
+     "raw_samples_per_second": 5988.108,
+     "weighted_success": 49.497665874588094,
+     "weighted_failure": 1.9389079648150294,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.6237040184784094,
+     "d_score": 1.0,
+     "c_score": 0.927119999788431,
+     "s_score": 1.8034159813100215,
+     "raw_util": 27.7,
+     "raw_rtt_ewma_ms": 297.2848985916515,
+     "raw_samples_per_second": 606.274,
+     "weighted_success": 24.715800281114813,
+     "weighted_failure": 6.417083144447502,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120544-scaling-mctlab-adaptive-r5.json",
+   "job": "f1535ae3-e786-4a43-b0e5-cdf0d930c4c8",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:03:36.925546Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8705683747144709,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8705683747144709,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.675980955074,
+     "raw_samples_per_second": 5988.108,
+     "weighted_success": 49.49758696298988,
+     "weighted_failure": 1.9389064370976277,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.41600000000000004,
+     "r_score": 0.6237038424118782,
+     "d_score": 0.9148519675401781,
+     "c_score": 0.8987536630935848,
+     "s_score": 1.1484758044517958,
+     "raw_util": 10.4,
+     "raw_rtt_ewma_ms": 289.4185793320829,
+     "raw_samples_per_second": 606.274,
+     "weighted_success": 24.715761692624632,
+     "weighted_failure": 6.417074330194672,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120544-scaling-mctlab-adaptive-r5.json",
+   "job": "7debde3c-afd9-4d8a-8de2-9a109221597c",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:03:54.477651Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8848617414443916,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8848617414443916,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.71721499575435,
+     "raw_samples_per_second": 8273.308,
+     "weighted_success": 56.40195418788537,
+     "weighted_failure": 1.9387723805539157,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120544-scaling-mctlab-adaptive-r5.json",
+   "job": "1696974a-62c0-423c-83c1-7860de8bd991",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:03:57.573350Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8728396633768816,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8728396633768816,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 246.25381889497763,
+     "raw_samples_per_second": 5942.197999999999,
+     "weighted_success": 50.48955296115199,
+     "weighted_failure": 1.9387509258228621,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120544-scaling-mctlab-adaptive-r5.json",
+   "job": "add91ce5-4737-4f56-b320-6b974e6f3d39",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:04:16.131814Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8866605397149753,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8866605397149753,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.6164824240699,
+     "raw_samples_per_second": 8298.504,
+     "weighted_success": 57.39230643590475,
+     "weighted_failure": 1.9386093086767593,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120544-scaling-mctlab-adaptive-r5.json",
+   "job": "076788ec-2c35-4691-bcbc-333eede294d7",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:04:19.224131Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8750317636967911,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8750317636967911,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.14750058166868,
+     "raw_samples_per_second": 5894.697999999999,
+     "weighted_success": 51.48095475871639,
+     "weighted_failure": 1.93858788245331,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120544-scaling-mctlab-adaptive-r5.json",
+   "job": "184284aa-8f17-41d2-bf7d-7e2eaf2912eb",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:04:37.764349Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8884038693012092,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8884038693012092,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 239.89092046231542,
+     "raw_samples_per_second": 8287.144,
+     "weighted_success": 58.38250309531934,
+     "weighted_failure": 1.938446434101024,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120544-scaling-mctlab-adaptive-r5.json",
+   "job": "8619d033-2e91-442f-84dd-e0a1e2ae0b70",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:04:40.855702Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.877149401233807,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.877149401233807,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.6350508649844,
+     "raw_samples_per_second": 5814.308,
+     "weighted_success": 52.47219088252977,
+     "weighted_failure": 1.9384250130410967,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120544-scaling-mctlab-adaptive-r5.json",
+   "job": "723927a7-153c-4c15-a10d-43ac608457d6",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:04:56.361947Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.89009608399415,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.89009608399415,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.43308812862313,
+     "raw_samples_per_second": 8260.942,
+     "weighted_success": 59.37393152841087,
+     "weighted_failure": 1.9383064262123186,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120544-scaling-mctlab-adaptive-r5.json",
+   "job": "00863eaf-c4b5-4047-a93a-11c5c51c0a1c",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:03:39.058891Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.6237019904975486,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.6237019904975486,
+     "raw_util": 8.2,
+     "raw_rtt_ewma_ms": 271.3774747546837,
+     "raw_samples_per_second": 606.274,
+     "weighted_success": 24.715355814362834,
+     "weighted_failure": 6.416981620850497,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120544-scaling-mctlab-adaptive-r5.json",
+   "job": "28d55c80-897d-4a5d-86c8-a8e4dd20ae9a",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:05:05.676988Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8791941745005655,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8791941745005655,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.0927087299308,
+     "raw_samples_per_second": 5733.776,
+     "weighted_success": 53.461924678779894,
+     "weighted_failure": 1.9382381637861918,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120544-scaling-mctlab-adaptive-r5.json",
+   "job": "9c19be56-be01-4c81-95e2-71897dc3da20",
+   "scheduler": "adaptive",
+   "rep": null,
+   "ts": "2026-12-23T12:05:18.048131Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8917357758720109,
+     "d_score": 0.7405103692979622,
+     "c_score": 0.0,
+     "s_score": -0.5214805912230298,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.74907896261365,
+     "raw_samples_per_second": 8257.612,
+     "weighted_success": 60.363767996844814,
+     "weighted_failure": 1.9381431964959088,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.23199999999999998,
+     "r_score": 0.63362944470576,
+     "d_score": 0.0,
+     "c_score": 0.92650320698042,
+     "s_score": 0.52487376227466,
+     "raw_util": 5.8,
+     "raw_rtt_ewma_ms": 203.72356049771554,
+     "raw_samples_per_second": 606.908,
+     "weighted_success": 25.696470203488918,
+     "weighted_failure": 6.412681481490222,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120853-scaling-mctlab-adaptive_no_defer-r5.json",
+   "job": "cacc3eea-fa78-4514-aada-dece043e2e87",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T12:05:46.755741Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8933228473175402,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.3933228473175402,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 245.17850942621715,
+     "raw_samples_per_second": 8244.467999999999,
+     "weighted_success": 61.35001403377422,
+     "weighted_failure": 1.9379271560877251,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8811609860596357,
+     "d_score": 0.9847425663642031,
+     "c_score": 0.3110844750686156,
+     "s_score": -0.07770522780891853,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.00199232095287,
+     "raw_samples_per_second": 5679.742,
+     "weighted_success": 54.444475186200904,
+     "weighted_failure": 1.9379290122242492,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.6336047728591335,
+     "d_score": 0.0,
+     "c_score": 0.9263860324280475,
+     "s_score": 1.292781259568914,
+     "raw_util": 25.2,
+     "raw_rtt_ewma_ms": 102.52561266658444,
+     "raw_samples_per_second": 606.908,
+     "weighted_success": 25.690782974158274,
+     "weighted_failure": 6.4114350215457305,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120853-scaling-mctlab-adaptive_no_defer-r5.json",
+   "job": "296f41d5-71bc-4edc-a3c8-b76fdacac55e",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T12:05:47.024076Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8811608080671703,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": -0.38116080806717034,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.00199232095287,
+     "raw_samples_per_second": 5679.742,
+     "weighted_success": 54.444360118216174,
+     "weighted_failure": 1.9379269928274665,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.6336045422038328,
+     "d_score": 0.0,
+     "c_score": 0.893145146381649,
+     "s_score": 1.259540604177816,
+     "raw_util": 25.2,
+     "raw_rtt_ewma_ms": 102.52561266658444,
+     "raw_samples_per_second": 606.908,
+     "weighted_success": 25.690729813964854,
+     "weighted_failure": 6.411423370520622,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120853-scaling-mctlab-adaptive_no_defer-r5.json",
+   "job": "ca25c53f-bada-4cf8-8412-882c01e7bb5a",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T12:05:47.206104Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.6336043857296452,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.6336043857296452,
+     "raw_util": 25.2,
+     "raw_rtt_ewma_ms": 102.52561266658444,
+     "raw_samples_per_second": 606.908,
+     "weighted_success": 25.69069375073352,
+     "weighted_failure": 6.4114154666063055,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120853-scaling-mctlab-adaptive_no_defer-r5.json",
+   "job": "36efcbe1-d3b1-4abc-9052-41e2a7eefc11",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T12:06:06.757295Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.894869079400951,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.894869079400951,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.29374589069647,
+     "raw_samples_per_second": 8247.224,
+     "weighted_success": 62.340327574354355,
+     "weighted_failure": 1.9377766694514444,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120853-scaling-mctlab-adaptive_no_defer-r5.json",
+   "job": "af7c0d7b-e7dc-4924-8ec8-b4a8f471b910",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T12:06:09.858721Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8830762187902605,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8830762187902605,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.19901460576153,
+     "raw_samples_per_second": 5642.755999999999,
+     "weighted_success": 55.43455912711912,
+     "weighted_failure": 1.9377551933078365,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120853-scaling-mctlab-adaptive_no_defer-r5.json",
+   "job": "4aafdf89-71ae-4ce3-9bb5-aa243ea048fc",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T12:06:25.435434Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.896371758091079,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.896371758091079,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.54133972461545,
+     "raw_samples_per_second": 8241.464,
+     "weighted_success": 63.33112723700254,
+     "weighted_failure": 1.937636157090113,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120853-scaling-mctlab-adaptive_no_defer-r5.json",
+   "job": "9212ded8-d02e-4d21-b4cc-8b1bcd256e31",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T12:06:31.640362Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8849313756488084,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8849313756488084,
+     "raw_util": 15.0,
+     "raw_rtt_ewma_ms": 243.3829020826684,
+     "raw_samples_per_second": 5598.9839999999995,
+     "weighted_success": 56.42504572283432,
+     "weighted_failure": 1.9375913365286086,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120853-scaling-mctlab-adaptive_no_defer-r5.json",
+   "job": "c75e498b-6d3f-4524-bd43-71fcfdb9bd56",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T12:06:47.123456Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8978302459395883,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8978302459395883,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.08774675450536,
+     "raw_samples_per_second": 8260.968,
+     "weighted_success": 64.32026613607174,
+     "weighted_failure": 1.9374730281962256,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120853-scaling-mctlab-adaptive_no_defer-r5.json",
+   "job": "fe988069-6e50-4aad-9e71-d20f58773206",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T12:06:56.426670Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8867265306120806,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8867265306120806,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.97682216374136,
+     "raw_samples_per_second": 5577.186,
+     "weighted_success": 57.41400941520366,
+     "weighted_failure": 1.9374049168778793,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120853-scaling-mctlab-adaptive_no_defer-r5.json",
+   "job": "8357b3dc-1c83-4a14-8eb8-30f1e81ff91d",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T12:07:08.853371Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-12",
+     "l_score": 0.0,
+     "r_score": 0.8992480866235426,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8992480866235426,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.34550322910553,
+     "raw_samples_per_second": 8200.112,
+     "weighted_success": 65.30920526212661,
+     "weighted_failure": 1.9373096121984135,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120853-scaling-mctlab-adaptive_no_defer-r5.json",
+   "job": "2132b786-1e9a-4094-93d7-88c9d77092c8",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T12:07:18.206196Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-02",
+     "l_score": 0.0,
+     "r_score": 0.6430363345434228,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.6430363345434228,
+     "raw_util": 60.6,
+     "raw_rtt_ewma_ms": 165.3147811806777,
+     "raw_samples_per_second": 607.7520000000001,
+     "weighted_success": 26.67267427438766,
+     "weighted_failure": 6.407466311320181,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T120853-scaling-mctlab-adaptive_no_defer-r5.json",
+   "job": "9fec86cb-a173-455d-8b24-b626a8bd16fe",
+   "scheduler": "adaptive_no_defer",
+   "rep": null,
+   "ts": "2026-12-23T12:07:21.304850Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.8884662877816722,
+     "d_score": 0.0,
+     "c_score": 0.0,
+     "s_score": -0.8884662877816722,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.26483320399393,
+     "raw_samples_per_second": 5576.324,
+     "weighted_success": 58.40272788154586,
+     "weighted_failure": 1.9372178451132556,
+     "was_selected": true
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "df02ff1e-c8b6-44c0-b5e8-5a793820eab6",
+   "scheduler": "adaptive",
+   "rep": 0,
+   "ts": "2026-12-23T13:33:16.708918Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.9008113854835775,
+     "d_score": 0.3619860931076899,
+     "c_score": 0.20769217286355657,
+     "s_score": -0.512126166066176,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.8475341405375,
+     "raw_samples_per_second": 6328.432,
+     "weighted_success": 65.87536486941626,
+     "weighted_failure": 1.899245720705902,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-08",
+     "l_score": 0.0,
+     "r_score": 0.5750368755286861,
+     "d_score": 0.0,
+     "c_score": 0.1182018043553924,
+     "s_score": -0.4568350711732937,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 97.4373852612964,
+     "raw_samples_per_second": 7043.222,
+     "weighted_success": 18.1501315257033,
+     "weighted_failure": 5.260753667245723,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.3747457722259101,
+     "d_score": 0.3545327641471904,
+     "c_score": 0.0,
+     "s_score": -0.1974793901523149,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 237.89470518875453,
+     "raw_samples_per_second": 7987.34,
+     "weighted_success": 3.9883847707072886,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.0,
+     "r_score": 0.23762664877371945,
+     "d_score": 1.0,
+     "c_score": 0.2456782858874168,
+     "s_score": 0.5080516371136974,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 493.61323734458887,
+     "raw_samples_per_second": 6025.024,
+     "weighted_success": 8.448254449692104,
+     "weighted_failure": 11.445761086076633,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.6729625115253222,
+     "d_score": 0.027998319849071807,
+     "c_score": 0.9237413206399127,
+     "s_score": 1.2647779690391263,
+     "raw_util": 28.5,
+     "raw_rtt_ewma_ms": 108.52964348440298,
+     "raw_samples_per_second": 609.104,
+     "weighted_success": 29.53956740128257,
+     "weighted_failure": 6.188249561086812,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "8e3325ca-768a-4293-8e00-b23cf9dabef7",
+   "scheduler": "adaptive_no_speed",
+   "rep": 0,
+   "ts": "2026-12-23T13:33:37.657293Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    0.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-08",
+     "l_score": 0.0,
+     "r_score": 0.5750162658096871,
+     "d_score": 0.0,
+     "c_score": 0.1182018043553924,
+     "s_score": -0.5750162658096871,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 95.49048759786706,
+     "raw_samples_per_second": 7043.222,
+     "weighted_success": 18.1472495214567,
+     "weighted_failure": 5.260037666313353,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.3747118989352863,
+     "d_score": 0.5077366127869418,
+     "c_score": 0.0,
+     "s_score": -0.12084359254181537,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 237.6143791420389,
+     "raw_samples_per_second": 7987.34,
+     "weighted_success": 3.9878825857772933,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.5580357142857143,
+     "r_score": 0.902159484070864,
+     "d_score": 0.5160794398881569,
+     "c_score": 0.2069675261100693,
+     "s_score": -0.08608404984107126,
+     "raw_util": 25.0,
+     "raw_rtt_ewma_ms": 239.94967469537025,
+     "raw_samples_per_second": 6334.219999999999,
+     "weighted_success": 66.86446041890231,
+     "weighted_failure": 1.8990946064137508,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.6729451324762757,
+     "d_score": 0.2648182579587223,
+     "c_score": 0.9237413206399127,
+     "s_score": 0.45946399650308545,
+     "raw_util": 44.8,
+     "raw_rtt_ewma_ms": 169.61750626302552,
+     "raw_samples_per_second": 609.104,
+     "weighted_success": 29.534771452381353,
+     "weighted_failure": 6.1873776985448234,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.5803571428571429,
+     "r_score": 0.23761652683823312,
+     "d_score": 1.0,
+     "c_score": 0.2456782858874168,
+     "s_score": 0.8427406160189098,
+     "raw_util": 26.0,
+     "raw_rtt_ewma_ms": 375.407058443646,
+     "raw_samples_per_second": 6025.024,
+     "weighted_success": 8.447002803258865,
+     "weighted_failure": 11.444005721823954,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "8e336959-1b36-4aca-a489-c1c039bdc18c",
+   "scheduler": "adaptive",
+   "rep": 1,
+   "ts": "2026-12-23T13:36:14.554175Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-08",
+     "l_score": 0.0,
+     "r_score": 0.5891633915522594,
+     "d_score": 0.24718758764077825,
+     "c_score": 0.12309354553581053,
+     "s_score": -0.3424760521960597,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 126.4948813247774,
+     "raw_samples_per_second": 7004.15,
+     "weighted_success": 19.12461998484135,
+     "weighted_failure": 5.254678907788039,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.9020709115154548,
+     "d_score": 0.9851467692695793,
+     "c_score": 0.2069675261100693,
+     "s_score": -0.20253000077059585,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.32322888419068,
+     "raw_samples_per_second": 6334.219999999999,
+     "weighted_success": 66.78160863062449,
+     "weighted_failure": 1.8979636232477377,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.37445827013831845,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": 0.12554172986168155,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.61430236366255,
+     "raw_samples_per_second": 7987.34,
+     "weighted_success": 3.9841240881926883,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.0,
+     "r_score": 0.2632622466506469,
+     "d_score": 0.8369529285408323,
+     "c_score": 0.22701475084320943,
+     "s_score": 0.38222896846297866,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 217.46470170738374,
+     "raw_samples_per_second": 6174.096,
+     "weighted_success": 9.43683675001236,
+     "weighted_failure": 11.430868066928833,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.816,
+     "r_score": 0.6806030265861501,
+     "d_score": 0.0,
+     "c_score": 0.9235129592580258,
+     "s_score": 1.0589099326718756,
+     "raw_util": 20.4,
+     "raw_rtt_ewma_ms": 88.36681768818924,
+     "raw_samples_per_second": 610.928,
+     "weighted_success": 30.498865034642492,
+     "weighted_failure": 6.180852426553473,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "c2026b4d-de06-4ebb-b6b6-e805c8c8b5b7",
+   "scheduler": "adaptive_no_speed",
+   "rep": 1,
+   "ts": "2026-12-23T13:36:45.581437Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    0.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.9020533845049067,
+     "d_score": 0.9771497170135611,
+     "c_score": 0.2069675261100693,
+     "s_score": -0.4134785259981261,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.04691874488276,
+     "raw_samples_per_second": 6334.219999999999,
+     "weighted_success": 66.7652361342331,
+     "weighted_failure": 1.897740127555138,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-08",
+     "l_score": 0.16666666666666666,
+     "r_score": 0.6025334037607906,
+     "d_score": 0.1668903721549762,
+     "c_score": 0.12235813174348409,
+     "s_score": -0.35242155101663586,
+     "raw_util": 5.0,
+     "raw_rtt_ewma_ms": 115.25346433222359,
+     "raw_samples_per_second": 7010.024,
+     "weighted_success": 20.120074125101638,
+     "weighted_failure": 5.253619953522335,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.0,
+     "r_score": 0.26324589374056323,
+     "d_score": 0.5430785406500049,
+     "c_score": 0.22701475084320943,
+     "s_score": 0.008293376584439238,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 173.1927171820128,
+     "raw_samples_per_second": 6174.096,
+     "weighted_success": 9.434736891372234,
+     "weighted_failure": 11.428271910444677,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.3744081268381321,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": 0.12559187316186787,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.5662434725503,
+     "raw_samples_per_second": 7987.34,
+     "weighted_success": 3.9833813644757945,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.6805775800722126,
+     "d_score": 0.0,
+     "c_score": 0.9235129592580258,
+     "s_score": 0.3194224199277874,
+     "raw_util": 30.0,
+     "raw_rtt_ewma_ms": 89.54956325217043,
+     "raw_samples_per_second": 610.928,
+     "weighted_success": 30.491523011980178,
+     "weighted_failure": 6.17956295538632,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "d461f20d-2cc5-49f2-8c73-afdfff4c9fcf",
+   "scheduler": "adaptive",
+   "rep": 2,
+   "ts": "2026-12-23T13:38:08.142972Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-08",
+     "l_score": 0.0,
+     "r_score": 0.6024534928770235,
+     "d_score": 0.10799563442026747,
+     "c_score": 0.13064452070742472,
+     "s_score": -0.4178111549594651,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 109.44114206035938,
+     "raw_samples_per_second": 7010.024,
+     "weighted_success": 20.107414077634026,
+     "weighted_failure": 5.250803487949638,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.9033340358015023,
+     "d_score": 0.9771064688340496,
+     "c_score": 0.21314644528148385,
+     "s_score": -0.20163435610299363,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.28989675298388,
+     "raw_samples_per_second": 6344.772,
+     "weighted_success": 67.72119214195136,
+     "weighted_failure": 1.8971457034669226,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.4354614147465584,
+     "d_score": 0.9853344743766507,
+     "c_score": 0.0,
+     "s_score": 0.05720582244176692,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.52866197857165,
+     "raw_samples_per_second": 8063.4725,
+     "weighted_success": 4.981386560262794,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.0,
+     "r_score": 0.28751227544100594,
+     "d_score": 1.0,
+     "c_score": 0.23389259404059481,
+     "s_score": 0.4463803185995889,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.73662635865256,
+     "raw_samples_per_second": 6177.486,
+     "weighted_success": 10.428912533836263,
+     "weighted_failure": 11.421366999065796,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.6805098528250793,
+     "d_score": 0.0,
+     "c_score": 0.9242351232673021,
+     "s_score": 1.2437252704422228,
+     "raw_util": 27.9,
+     "raw_rtt_ewma_ms": 93.1818875250464,
+     "raw_samples_per_second": 610.928,
+     "weighted_success": 30.471995677578597,
+     "weighted_failure": 6.17613339164888,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "2a0a102e-450a-4cc9-9496-2d3d2d017db6",
+   "scheduler": "adaptive_no_speed",
+   "rep": 2,
+   "ts": "2026-12-23T13:38:39.879904Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    0.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.903316310308764,
+     "d_score": 0.7829399998207504,
+     "c_score": 0.21314644528148385,
+     "s_score": -0.5118463103983888,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 238.2251456166946,
+     "raw_samples_per_second": 6344.772,
+     "weighted_success": 67.70420636928304,
+     "weighted_failure": 1.8969173095716665,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-08",
+     "l_score": 0.32,
+     "r_score": 0.614999449989577,
+     "d_score": 0.10430106523118336,
+     "c_score": 0.13671212991673254,
+     "s_score": -0.2428489173739853,
+     "raw_util": 8.0,
+     "raw_rtt_ewma_ms": 133.2838096478233,
+     "raw_samples_per_second": 6961.098,
+     "weighted_success": 21.102512729497832,
+     "weighted_failure": 5.249721325305567,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.43540526863808965,
+     "d_score": 0.8151267352457052,
+     "c_score": 0.0,
+     "s_score": -0.027841901015237036,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.20234165395726,
+     "raw_samples_per_second": 8063.4725,
+     "weighted_success": 4.980372985342349,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.764,
+     "r_score": 0.6804838116054727,
+     "d_score": 0.0,
+     "c_score": 0.9242351232673021,
+     "s_score": 0.08351618839452735,
+     "raw_util": 19.1,
+     "raw_rtt_ewma_ms": 117.15521376206486,
+     "raw_samples_per_second": 610.928,
+     "weighted_success": 30.46449274481331,
+     "weighted_failure": 6.1748156600216575,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.0,
+     "r_score": 0.2874943790204696,
+     "d_score": 1.0,
+     "c_score": 0.23389259404059481,
+     "s_score": 0.2125056209795304,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 271.7902201257045,
+     "raw_samples_per_second": 6177.486,
+     "weighted_success": 10.426512136606124,
+     "weighted_failure": 11.418713944390719,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "bf1e2ceb-a108-4e27-ad77-fb36b326428b",
+   "scheduler": "adaptive",
+   "rep": 3,
+   "ts": "2026-12-23T13:40:53.957803Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.9057956484371431,
+     "d_score": 0.604095615880018,
+     "c_score": 0.21527877722656097,
+     "s_score": -0.3884690632705732,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.4137929138572,
+     "raw_samples_per_second": 6327.5779999999995,
+     "weighted_success": 69.63082669512879,
+     "weighted_failure": 1.895953065233368,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-08",
+     "l_score": 0.32,
+     "r_score": 0.6148709320791247,
+     "d_score": 0.027328444701368006,
+     "c_score": 0.13671212991673254,
+     "s_score": -0.14449457981170816,
+     "raw_util": 8.0,
+     "raw_rtt_ewma_ms": 106.4715641593802,
+     "raw_samples_per_second": 6961.098,
+     "weighted_success": 21.080901223199387,
+     "weighted_failure": 5.245152598976459,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.43516810858835003,
+     "d_score": 0.6037669894521331,
+     "c_score": 0.0,
+     "s_score": -0.13328461386228346,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.33633668668844,
+     "raw_samples_per_second": 8063.4725,
+     "weighted_success": 4.976093825965589,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.0,
+     "r_score": 0.2874187659682073,
+     "d_score": 1.0,
+     "c_score": 0.23389259404059481,
+     "s_score": 0.4464738280723875,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 335.7272251623589,
+     "raw_samples_per_second": 6177.486,
+     "weighted_success": 10.416378024062388,
+     "weighted_failure": 11.407513150486956,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.664,
+     "r_score": 0.6878213271708825,
+     "d_score": 0.0,
+     "c_score": 0.9242882021362384,
+     "s_score": 0.9004668749653559,
+     "raw_util": 16.6,
+     "raw_rtt_ewma_ms": 100.03033472271602,
+     "raw_samples_per_second": 610.5,
+     "weighted_success": 31.432809021347943,
+     "weighted_failure": 6.169252397222885,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "ee571992-28af-423c-8531-288715fa1131",
+   "scheduler": "adaptive_no_speed",
+   "rep": 3,
+   "ts": "2026-12-23T13:41:14.823797Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    0.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-08",
+     "l_score": 0.04,
+     "r_score": 0.6148509266005063,
+     "d_score": 0.0,
+     "c_score": 0.13671212991673254,
+     "s_score": -0.5748509266005063,
+     "raw_util": 1.0,
+     "raw_rtt_ewma_ms": 107.85973533169916,
+     "raw_samples_per_second": 6961.098,
+     "weighted_success": 21.077540175866073,
+     "weighted_failure": 5.244442065187975,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.256,
+     "r_score": 0.6878044066113562,
+     "d_score": 0.006997815872251937,
+     "c_score": 0.9242882021362384,
+     "s_score": -0.42830549867523027,
+     "raw_util": 6.4,
+     "raw_rtt_ewma_ms": 108.80366845495503,
+     "raw_samples_per_second": 610.5,
+     "weighted_success": 31.427715320100706,
+     "weighted_failure": 6.168387191931958,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.9070128336453198,
+     "d_score": 1.0,
+     "c_score": 0.21521949755517866,
+     "s_score": -0.4070128336453198,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.7494124092001,
+     "raw_samples_per_second": 6328.056,
+     "weighted_success": 70.6193376095532,
+     "weighted_failure": 1.895803104799461,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.43513120777148545,
+     "d_score": 0.9938367260960007,
+     "c_score": 0.0,
+     "s_score": 0.061787155276514905,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.91805038254944,
+     "raw_samples_per_second": 8063.4725,
+     "weighted_success": 4.9754283259762095,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.72,
+     "r_score": 0.2874069982341721,
+     "d_score": 0.6265296761152243,
+     "c_score": 0.23389259404059481,
+     "s_score": 0.74585783982344,
+     "raw_util": 18.0,
+     "raw_rtt_ewma_ms": 192.372121022353,
+     "raw_samples_per_second": 6177.486,
+     "weighted_success": 10.4148019547468,
+     "weighted_failure": 11.405771189609201,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "c5d39618-d6d4-4ef2-b0c3-832037488dfd",
+   "scheduler": "adaptive",
+   "rep": 4,
+   "ts": "2026-12-23T13:42:47.897565Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-08",
+     "l_score": 0.0,
+     "r_score": 0.6377340260801454,
+     "d_score": 0.13651462398043768,
+     "c_score": 0.1258391468439931,
+     "s_score": -0.4436375672459335,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 111.41379831729898,
+     "raw_samples_per_second": 7048.772,
+     "weighted_success": 23.061726782173828,
+     "weighted_failure": 5.241273931860338,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.9069625890037966,
+     "d_score": 0.9973195912457259,
+     "c_score": 0.21521949755517866,
+     "s_score": -0.19308329582575495,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.44187878061626,
+     "raw_samples_per_second": 6328.056,
+     "weighted_success": 70.56737239472844,
+     "weighted_failure": 1.8951344601041797,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.43496661708787215,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": 0.06503338291212785,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.8436515509568,
+     "raw_samples_per_second": 8063.4725,
+     "weighted_success": 4.972460989686134,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.0,
+     "r_score": 0.31033703362811704,
+     "d_score": 0.8778756097971191,
+     "c_score": 0.22758141731121417,
+     "s_score": 0.3561821885816567,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 222.53813956524976,
+     "raw_samples_per_second": 6228.376,
+     "weighted_success": 11.40770933796328,
+     "weighted_failure": 11.39800412152363,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.9640000000000001,
+     "r_score": 0.6877289071485005,
+     "d_score": 0.0,
+     "c_score": 0.9242882021362384,
+     "s_score": 1.200559294987738,
+     "raw_util": 24.1,
+     "raw_rtt_ewma_ms": 90.95130035643515,
+     "raw_samples_per_second": 610.5,
+     "weighted_success": 31.405003487188647,
+     "weighted_failure": 6.164529408161698,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "71e82b8f-ee38-4201-bcb4-06ca88266123",
+   "scheduler": "adaptive_no_speed",
+   "rep": 4,
+   "ts": "2026-12-23T13:43:18.818276Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    0.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-08",
+     "l_score": 0.0,
+     "r_score": 0.6482097182456525,
+     "d_score": 0.15055626246665985,
+     "c_score": 0.11767541837589202,
+     "s_score": -0.5729315870123226,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 119.7222074586096,
+     "raw_samples_per_second": 7114.6,
+     "weighted_success": 24.056201954418075,
+     "weighted_failure": 5.240221960400692,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.9069458902109284,
+     "d_score": 0.9906737090793404,
+     "c_score": 0.21521949755517866,
+     "s_score": -0.4116090356712582,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 239.61192560969062,
+     "raw_samples_per_second": 6328.056,
+     "weighted_success": 70.55011746343712,
+     "weighted_failure": 1.8949124381551843,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.0,
+     "r_score": 0.31031863848645824,
+     "d_score": 0.6328696852894007,
+     "c_score": 0.22758141731121417,
+     "s_score": 0.0061162041582421,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 188.55117959321683,
+     "raw_samples_per_second": 6228.376,
+     "weighted_success": 11.405127893482272,
+     "weighted_failure": 11.39542508424642,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.43491194450741766,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": 0.06508805549258234,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.94284236946166,
+     "raw_samples_per_second": 8063.4725,
+     "weighted_success": 4.971475692425725,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.6877038182154249,
+     "d_score": 0.0,
+     "c_score": 0.9242882021362384,
+     "s_score": 0.3122961817845751,
+     "raw_util": 43.0,
+     "raw_rtt_ewma_ms": 98.23694019534125,
+     "raw_samples_per_second": 610.5,
+     "weighted_success": 31.397462074770388,
+     "weighted_failure": 6.1632484398424685,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "90e11ded-0a6d-46a1-bc4d-5fcb3587cc81",
+   "scheduler": "adaptive",
+   "rep": 5,
+   "ts": "2026-12-23T13:44:41.200207Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-08",
+     "l_score": 0.04,
+     "r_score": 0.6580547525845732,
+     "d_score": 0.16312871185136002,
+     "c_score": 0.12174089648771325,
+     "s_score": -0.41474950017117995,
+     "raw_util": 1.0,
+     "raw_rtt_ewma_ms": 114.23845054719605,
+     "raw_samples_per_second": 7161.128,
+     "weighted_success": 25.04051645814235,
+     "weighted_failure": 5.237420470613095,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.9069013829450205,
+     "d_score": 0.7945435602811551,
+     "c_score": 0.22391098308317536,
+     "s_score": -0.28571861972126755,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 242.54266240095706,
+     "raw_samples_per_second": 6328.056,
+     "weighted_success": 70.5041661086214,
+     "weighted_failure": 1.894321174754424,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.48542902196320964,
+     "d_score": 1.0,
+     "c_score": 0.0,
+     "s_score": 0.01457097803679036,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 284.2916434931195,
+     "raw_samples_per_second": 8153.776000000001,
+     "weighted_success": 5.96883195544569,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.0,
+     "r_score": 0.3319699532403461,
+     "d_score": 0.6242906433856347,
+     "c_score": 0.23152365235444305,
+     "s_score": 0.21169902080691427,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 207.94707699081698,
+     "raw_samples_per_second": 6265.9839999999995,
+     "weighted_success": 12.398081110029723,
+     "weighted_failure": 11.388556887844627,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.196,
+     "r_score": 0.6876369567419522,
+     "d_score": 0.0,
+     "c_score": 0.9251267142977683,
+     "s_score": 0.43348975755581604,
+     "raw_util": 4.9,
+     "raw_rtt_ewma_ms": 81.09051166540212,
+     "raw_samples_per_second": 610.5,
+     "weighted_success": 31.377378649806644,
+     "weighted_failure": 6.159837111871874,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "e56b7d23-a1ed-4852-871b-119d8a3052cc",
+   "scheduler": "adaptive_no_speed",
+   "rep": 5,
+   "ts": "2026-12-23T13:45:12.076412Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    0.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-08",
+     "l_score": 0.0,
+     "r_score": 0.6674143395790328,
+     "d_score": 0.13856752511690712,
+     "c_score": 0.11507061268300722,
+     "s_score": -0.5981305770205793,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 114.53945103643295,
+     "raw_samples_per_second": 7215.5160000000005,
+     "weighted_success": 26.034504417260347,
+     "weighted_failure": 5.236370969268599,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.906884695667934,
+     "d_score": 0.6472769100882368,
+     "c_score": 0.22391098308317536,
+     "s_score": -0.5832462406238155,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.1345287779889,
+     "raw_samples_per_second": 6328.056,
+     "weighted_success": 70.48695169332201,
+     "weighted_failure": 1.8940996741311498,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.48537214157776215,
+     "d_score": 0.6611398384742918,
+     "c_score": 0.0,
+     "s_score": -0.15480222234061625,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.55714219895088,
+     "raw_samples_per_second": 8153.776000000001,
+     "weighted_success": 5.9676013020673,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.0,
+     "r_score": 0.33195079019773643,
+     "d_score": 1.0,
+     "c_score": 0.23152365235444305,
+     "s_score": 0.16804920980226357,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 327.21820603549895,
+     "raw_samples_per_second": 6265.9839999999995,
+     "weighted_success": 12.395258095053368,
+     "weighted_failure": 11.38598390635818,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.8640000000000001,
+     "r_score": 0.6876118911226681,
+     "d_score": 0.0,
+     "c_score": 0.9251267142977683,
+     "s_score": 0.17638810887733203,
+     "raw_util": 21.6,
+     "raw_rtt_ewma_ms": 80.32856442089746,
+     "raw_samples_per_second": 610.5,
+     "weighted_success": 31.36985494524242,
+     "weighted_failure": 6.158559151371175,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "f5d64b4c-54a6-4e88-8188-1e231d80608f",
+   "scheduler": "adaptive",
+   "rep": 6,
+   "ts": "2026-12-23T13:47:48.516063Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-08",
+     "l_score": 0.0,
+     "r_score": 0.6761669921644343,
+     "d_score": 0.0,
+     "c_score": 0.10669191795310551,
+     "s_score": -0.5694750742113288,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 107.24846152801871,
+     "raw_samples_per_second": 7283.834,
+     "weighted_success": 27.002044729289665,
+     "weighted_failure": 5.231057476178748,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.9068000939938986,
+     "d_score": 0.8720555089809808,
+     "c_score": 0.22391098308317536,
+     "s_score": -0.24686135642023282,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.3216595666172,
+     "raw_samples_per_second": 6328.056,
+     "weighted_success": 70.39979727735239,
+     "weighted_failure": 1.8929782443804037,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.485083973892994,
+     "d_score": 0.8761365546812775,
+     "c_score": 0.0,
+     "s_score": -0.04701569655235527,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.94441556905878,
+     "raw_samples_per_second": 8153.776000000001,
+     "weighted_success": 5.961370659051582,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.0,
+     "r_score": 0.35235317667854377,
+     "d_score": 1.0,
+     "c_score": 0.22722625689005937,
+     "s_score": 0.3748730802115156,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 259.8456261214721,
+     "raw_samples_per_second": 6301.023999999999,
+     "weighted_success": 13.380157471520508,
+     "weighted_failure": 11.372957225239348,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 1.0,
+     "r_score": 0.6946225920645893,
+     "d_score": 0.21257152378569633,
+     "c_score": 0.9250764308462729,
+     "s_score": 1.3367396006745318,
+     "raw_util": 29.8,
+     "raw_rtt_ewma_ms": 139.6862733310258,
+     "raw_samples_per_second": 610.9100000000001,
+     "weighted_success": 32.33173213756788,
+     "weighted_failure": 6.152088998355013,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "b38b5fd7-0034-481f-8ad0-d4705e3ab03f",
+   "scheduler": "adaptive_no_speed",
+   "rep": 6,
+   "ts": "2026-12-23T13:48:19.840298Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    0.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.9067831434771494,
+     "d_score": 0.2307429594027762,
+     "c_score": 0.22391098308317536,
+     "s_score": -0.7914116637757613,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 240.89019831929363,
+     "raw_samples_per_second": 6328.056,
+     "weighted_success": 70.38235932028249,
+     "weighted_failure": 1.892753867409566,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-08",
+     "l_score": 0.0,
+     "r_score": 0.6845836905261238,
+     "d_score": 0.0187636876246508,
+     "c_score": 0.11031919444439009,
+     "s_score": -0.6752018467137983,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 128.15889369612674,
+     "raw_samples_per_second": 7254.258,
+     "weighted_success": 27.99543466243037,
+     "weighted_failure": 5.229994346291855,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.48502627895035294,
+     "d_score": 0.23864869281848902,
+     "c_score": 0.0,
+     "s_score": -0.36570193254110844,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 245.09449449637032,
+     "raw_samples_per_second": 8153.776000000001,
+     "weighted_success": 5.96012402473917,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.424,
+     "r_score": 0.6945974589278879,
+     "d_score": 0.0,
+     "c_score": 0.9250764308462729,
+     "s_score": -0.27059745892788795,
+     "raw_util": 10.6,
+     "raw_rtt_ewma_ms": 118.18030018684036,
+     "raw_samples_per_second": 610.9100000000001,
+     "weighted_success": 32.323859471920805,
+     "weighted_failure": 6.1507944426027175,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 0.28,
+     "r_score": 0.3523330658609403,
+     "d_score": 1.0,
+     "c_score": 0.22722625689005937,
+     "s_score": 0.4276669341390597,
+     "raw_util": 7.0,
+     "raw_rtt_ewma_ms": 649.9837339733314,
+     "raw_samples_per_second": 6301.023999999999,
+     "weighted_success": 13.377046732541775,
+     "weighted_failure": 11.370350831706837,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "398f8f04-3bc8-4112-8b6c-1bda22e209cc",
+   "scheduler": "adaptive",
+   "rep": 7,
+   "ts": "2026-12-23T13:49:33.294797Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.9079476765557468,
+     "d_score": 0.06735410612273257,
+     "c_score": 0.2505634757772933,
+     "s_score": -0.6237071477170872,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 239.07715565917928,
+     "raw_samples_per_second": 6326.926,
+     "weighted_success": 71.34105952492979,
+     "weighted_failure": 1.8922279365714143,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-08",
+     "l_score": 0.0,
+     "r_score": 0.6925415027377347,
+     "d_score": 0.0,
+     "c_score": 0.1354992819444687,
+     "s_score": -0.557042220793266,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 110.16971573624642,
+     "raw_samples_per_second": 7298.326000000001,
+     "weighted_success": 28.979295383104102,
+     "weighted_failure": 5.227502411444934,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.5274376872690043,
+     "d_score": 0.06967363676766482,
+     "c_score": 0.0,
+     "s_score": -0.4926008688851719,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.5164508183513,
+     "raw_samples_per_second": 8442.244,
+     "weighted_success": 6.9571855055003615,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.6096774193548387,
+     "r_score": 0.6945385089178219,
+     "d_score": 0.0036687174351810554,
+     "c_score": 0.9276365383421754,
+     "s_score": 0.8446098074967827,
+     "raw_util": 18.9,
+     "raw_rtt_ewma_ms": 117.19118776807852,
+     "raw_samples_per_second": 610.9100000000001,
+     "weighted_success": 32.30540625175833,
+     "weighted_failure": 6.147760054584657,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 1.0,
+     "r_score": 0.35228590249182207,
+     "d_score": 1.0,
+     "c_score": 0.25363161737566464,
+     "s_score": 1.4013457148838424,
+     "raw_util": 31.0,
+     "raw_rtt_ewma_ms": 2024.0462014257437,
+     "raw_samples_per_second": 6301.023999999999,
+     "weighted_success": 13.369755282121318,
+     "weighted_failure": 11.364241547273632,
+     "was_selected": false
+    }
+   ]
+  },
+  {
+   "run_file": "20261223T135250-placement-lab5.json",
+   "job": "d0ef120e-2abf-4957-85fb-37b510bb9cde",
+   "scheduler": "adaptive_no_speed",
+   "rep": 7,
+   "ts": "2026-12-23T13:49:54.075960Z",
+   "weights": [
+    1.0,
+    1.0,
+    0.5,
+    0.0
+   ],
+   "candidates": [
+    {
+     "node_name": "node-13",
+     "l_score": 0.0,
+     "r_score": 0.9091109604643409,
+     "d_score": 0.0620639802916167,
+     "c_score": 0.251209986349601,
+     "s_score": -0.8780789703185325,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 241.0054660141464,
+     "raw_samples_per_second": 6321.468,
+     "weighted_success": 72.32933137854864,
+     "weighted_failure": 1.8920791925676808,
+     "was_selected": true
+    },
+    {
+     "node_name": "node-08",
+     "l_score": 0.0,
+     "r_score": 0.6925234570493236,
+     "d_score": 0.0,
+     "c_score": 0.1354992819444687,
+     "s_score": -0.6925234570493236,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 101.2028654369565,
+     "raw_samples_per_second": 7298.326000000001,
+     "weighted_success": 28.97463093330788,
+     "weighted_failure": 5.226797641275007,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-14",
+     "l_score": 0.0,
+     "r_score": 0.5273988694340286,
+     "d_score": 0.06296514349978592,
+     "c_score": 0.0,
+     "s_score": -0.49591629768413564,
+     "raw_util": 0.0,
+     "raw_rtt_ewma_ms": 243.0353867419918,
+     "raw_samples_per_second": 8442.244,
+     "weighted_success": 6.956192378534986,
+     "weighted_failure": 1.0,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-02",
+     "l_score": 0.7035714285714285,
+     "r_score": 0.694521826742256,
+     "d_score": 0.0071041473022194854,
+     "c_score": 0.9276365383421754,
+     "s_score": 0.012601675480282213,
+     "raw_util": 19.7,
+     "raw_rtt_ewma_ms": 117.2053561419857,
+     "raw_samples_per_second": 610.9100000000001,
+     "weighted_success": 32.30018730346773,
+     "weighted_failure": 6.146901867557111,
+     "was_selected": false
+    },
+    {
+     "node_name": "node-03",
+     "l_score": 1.0,
+     "r_score": 0.3522725575164986,
+     "d_score": 1.0,
+     "c_score": 0.25363161737566464,
+     "s_score": 1.1477274424835013,
+     "raw_util": 28.0,
+     "raw_rtt_ewma_ms": 2353.7590166909836,
+     "raw_samples_per_second": 6301.023999999999,
+     "weighted_success": 13.367693110729402,
+     "weighted_failure": 11.362513716614883,
+     "was_selected": false
+    }
+   ]
+  }
+ ]
+}
