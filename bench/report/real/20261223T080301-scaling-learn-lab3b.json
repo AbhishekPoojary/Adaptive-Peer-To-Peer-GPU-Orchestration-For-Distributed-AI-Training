@@ -1,0 +1,132 @@
+{
+ "kind": "scaling",
+ "label": "learn-lab3b",
+ "machines": 3,
+ "fleet": [
+  {
+   "name": "node-02",
+   "gpus": [],
+   "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+   "cores": 12,
+   "enrolled_by": null
+  },
+  {
+   "name": "node-03",
+   "gpus": [
+    "NVIDIA GeForce RTX 3050 Laptop GPU"
+   ],
+   "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+   "cores": 16,
+   "enrolled_by": "panchan330"
+  },
+  {
+   "name": "node-08",
+   "gpus": [
+    "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+   ],
+   "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+   "cores": 16,
+   "enrolled_by": "deekshu9191"
+  }
+ ],
+ "spec": {
+  "dataset": "cifar10",
+  "model": "small_cnn",
+  "epochs": 1,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "world_size": 1,
+  "sync_every": 1
+ },
+ "scheduler": "round_robin",
+ "jobs": [
+  {
+   "id": "73cefb42-f105-459a-9bc6-037ab33fac1e",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-02"
+   ],
+   "attempts": 1,
+   "wait_s": 1.0294349193572998,
+   "jct_s": 100.3636269569397,
+   "submitted": 1798012767.004162,
+   "finished": 1798012867.367789,
+   "accuracy": 0.4625
+  },
+  {
+   "id": "9b76c808-0d1a-42fd-bd0b-f64601ac3c42",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 0.5852780342102051,
+   "jct_s": 33.340900897979736,
+   "submitted": 1798012767.365983,
+   "finished": 1798012800.706884,
+   "accuracy": 0.4735
+  },
+  {
+   "id": "3ab5951a-c1de-4d5a-bda0-0d427ac6651f",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-03",
+    "node-08"
+   ],
+   "attempts": 3,
+   "wait_s": 5.788794994354248,
+   "jct_s": 152.13668704032898,
+   "submitted": 1798012767.631178,
+   "finished": 1798012919.767865,
+   "accuracy": 0.5099
+  },
+  {
+   "id": "400f872a-4f7d-4488-bb86-4e75a418418e",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 37.69274616241455,
+   "jct_s": 58.866873025894165,
+   "submitted": 1798012767.888552,
+   "finished": 1798012826.755425,
+   "accuracy": 0.4767
+  },
+  {
+   "id": "8211d2bd-8306-4b8a-b11b-32cc3a645113",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-08"
+   ],
+   "attempts": 1,
+   "wait_s": 62.53399085998535,
+   "jct_s": 85.98852491378784,
+   "submitted": 1798012768.070939,
+   "finished": 1798012854.059464,
+   "accuracy": 0.4843
+  },
+  {
+   "id": "3240b0a8-d73e-4601-af2d-5a563d908237",
+   "state": "COMPLETED",
+   "scheduler": "round_robin",
+   "nodes": [
+    "node-02"
+   ],
+   "attempts": 1,
+   "wait_s": 100.36296510696411,
+   "jct_s": 203.79861998558044,
+   "submitted": 1798012768.291957,
+   "finished": 1798012972.090577,
+   "accuracy": 0.4918
+  }
+ ],
+ "completed": 6,
+ "makespan_s": 205.08641481399536,
+ "jobs_per_hour": 105.32145690678868
+}

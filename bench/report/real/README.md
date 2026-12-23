@@ -59,3 +59,57 @@ Before the overrun fix (commit 56c548f) the first version held the queue
 behind a job that overran its estimate: 639 s for the same 12 jobs (run
 discarded; number kept here as the evidence for the fix). To repeat on the lab
 LAN with more machines before drawing a statistical conclusion.
+
+## 29 Oct 2026: lab session (LAB_RUNBOOK steps 1-2, stopped about 11:52 IST)
+
+Summarised from the three `20261029*` files; nothing below is estimated. The
+team should add each machine's network (LAN or hotspot) and runtime mode for
+this day, which the result files do not record.
+
+| Run | Fleet | Jobs done | Extra attempts | Makespan | Placed on | Usable |
+|---|---|---|---|---|---|---|
+| learn-lab-oct29 (round-robin) | node-02, -03, -06, -07 | 6 of 8 (2 still running) | 4 | 201 s | node-03: 4, node-02: 2 | partly: lab PCs finished no job |
+| learn-lab2-oct29 (round-robin) | node-02, -03 | 6 of 6 | 28 (one job 14 attempts) | 1282 s | node-03: 6 | no: lease churn |
+| mct-adaptive-r1 (adaptive) | node-02, -03 | 12 of 12 | 12 | 826 s | node-03: 12 | no: no paired greedy run |
+
+- The runbook step 2 pair never completed: `mct-adaptive_no_defer-r1` was not
+  run, so `analysis.py` reports no MCT block. The validity rule (same machines
+  online for both runs) cannot be checked for an unpaired run.
+- The lab PCs (node-06, node-07) completed no job, so the trainer-priority fix
+  is still unmeasured (step 4).
+- `mct-adaptive-r1` took 3.4 times longer than the 13 Oct adaptive run (243 s)
+  on the same two laptops. Placement barely differed (12 of 12 jobs on node-03
+  against 11 of 12), so the 12 extra attempts are the likely cause; the files
+  do not record why the attempts failed.
+
+## 23 Dec 2026: deferral pairs, five-machine placement, coordinator stalls
+
+Machines: node-02 (this PC, CPU only, phone hotspot; also ran the experiment
+client), node-03 (RTX 3050, phone hotspot), node-08 (RTX 3050 6 GB, Wi-Fi),
+node-12 (Colab, T4, on a teammate's account), node-13 (Kaggle, 2 x T4), node-14 (Colab, T4, joined after
+node-12 reached its usage limit). Notebooks ran the agent unsandboxed.
+
+| Time (UTC) | File label | Fleet | Result | Use |
+|---|---|---|---|---|
+| 07:42-08:26 | learn-lab3, 3b, 3c, 3d | node-02, -03, -08 | 11, 2, 4, 5 extra attempts | stability checks only |
+| 09:56, 10:00 | learn-cloud3, 3b | node-02, -12, -13 | 3 and 1 extra attempts; coordinator stalls | probe evidence only |
+| 10:53-11:35 | - | - | coordinator down (HTTP 502), no test jobs running | - |
+| ~11:35 | - | - | VM resized from B1s (1 GB) to B1ms (2 GB) | - |
+| 11:42 | learn-b1ms | node-02, -12, -13 | 12/12, 0 extra attempts | check |
+| 11:43-12:08 | mctlab-* (5 pairs, ABBA order) | node-02, -12, -13 | 120/120, 0 extra attempts, none repeated | **paper** |
+| 12:37, 12:46, 13:26 | learn-lab5, 5b, 5c | five machines | 1, 0, 1 extra attempts | checks |
+| 13:33-13:52 | placement-lab5 | node-02, -03, -08, -13, -14 | 32/32, 0 extra attempts | **paper** |
+
+- Pair rule, set before the first pair: repeat a pair if a machine is missing, a
+  job unfinished or an attempt lost in either run.
+- Five-machine checks (limit: 8 s silence, no lost attempt): node-03 failed all
+  three (9.2 s and a lost job; 15.2 s; a lost job), node-08 failed the third
+  (10.7 s). They were to be excluded; before any placement result existed the
+  team decided to keep both.
+- node-08's user watched YouTube from 13:33 to 13:53 UTC. node-03 was marked
+  offline for about 10 s at 13:49 while no job ran on it.
+- `20261223-coordinator-probes.json`: one probe per second of the coordinator and a
+  control site, heartbeat gaps over 5 s, and host statistics from the server report.
+- `20261223-decisions.json`: the scheduler's audit records for the runs above.
+- All real-fleet results before this day ran on the 1 GB coordinator (up 79 days,
+  about 250 GB swapped in), so their absolute times may be inflated.
