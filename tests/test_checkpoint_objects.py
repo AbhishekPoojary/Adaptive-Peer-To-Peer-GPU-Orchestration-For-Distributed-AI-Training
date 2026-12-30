@@ -10,6 +10,7 @@ which requests are allowed, not how S3 stores bytes.
 from __future__ import annotations
 
 import uuid
+from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -52,6 +53,9 @@ class StubCheckpointBucket:
             return type(self).objects[key]
         except KeyError as exc:
             raise ObjectNotFoundError(key) from exc
+
+    def list_keys(self, *, prefix: str) -> list[str]:
+        return [k for k in type(self).objects if k.startswith(prefix)]
 
 
 @pytest.fixture(autouse=True)
@@ -259,6 +263,104 @@ async def test_a_superseded_attempt_can_neither_read_nor_write(
     # The live attempt is unaffected.
     live = await api_client.put(_url(claim2, blob), content=b"fresh", headers=_bearer(claim2))
     assert live.status_code == 204
+
+
+async def _supersede(
+    api_client: AsyncClient, session: AsyncSession, reg: dict[str, Any], claim: dict[str, Any]
+) -> dict[str, Any]:
+    """Expire ``claim``'s lease, reschedule the job and claim it again."""
+    settings = get_settings()
+    await session.execute(
+        update(Lease)
+        .where(Lease.id == uuid.UUID(claim["lease"]["id"]))
+        .values(expires_at=datetime.now(UTC) - timedelta(seconds=1))
+    )
+    await session.commit()
+    assert await sweep_expired_leases(session, settings=settings) == 1
+    await session.commit()
+    assert await run_scheduler_pass(session, settings=settings) == 1
+    await session.commit()
+    resp = await api_client.post(
+        f"/nodes/{reg['node_id']}/leases/claim", headers=auth_headers(reg["access_token"])
+    )
+    body: dict[str, Any] = resp.json()
+    assert body["lease"]["lease_epoch"] == claim["lease"]["lease_epoch"] + 1
+    return body
+
+
+async def test_a_manifest_write_landing_late_cannot_replace_the_successors(
+    api_client: AsyncClient, session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The write passes every check while its attempt is current, then reaches
+    storage only after a successor has claimed the job and checkpointed. The
+    successor's progress must still be what the job resumes from."""
+    reg, claim1 = await _granted(api_client, session)
+    manifest = f"manifests/{claim1['lease']['job_id']}.json"
+
+    held: list[tuple[str, bytes]] = []
+
+    def hold(self: StubCheckpointBucket, *, key: str, data: bytes) -> None:
+        held.append((key, data))
+
+    with monkeypatch.context() as patch:
+        patch.setattr(StubCheckpointBucket, "put_bytes", hold)
+        late = await api_client.put(
+            _url(claim1, manifest), content=b'{"from": 1}', headers=_bearer(claim1)
+        )
+        assert late.status_code == 204
+
+    claim2 = await _supersede(api_client, session, reg, claim1)
+    put = await api_client.put(
+        _url(claim2, manifest), content=b'{"from": 2}', headers=_bearer(claim2)
+    )
+    assert put.status_code == 204
+    for key, data in held:  # the delayed write lands now
+        StubCheckpointBucket.objects[key] = data
+
+    seen = await api_client.get(_url(claim2, manifest), headers=_bearer(claim2))
+    assert seen.json() == {"from": 2}
+
+
+async def test_a_successor_reads_its_predecessors_manifest(
+    api_client: AsyncClient, session: AsyncSession
+) -> None:
+    """Separate manifests per attempt must not cost the resume itself."""
+    reg, claim1 = await _granted(api_client, session)
+    manifest = f"manifests/{claim1['lease']['job_id']}.json"
+    await api_client.put(_url(claim1, manifest), content=b'{"from": 1}', headers=_bearer(claim1))
+
+    claim2 = await _supersede(api_client, session, reg, claim1)
+    seen = await api_client.get(_url(claim2, manifest), headers=_bearer(claim2))
+    assert seen.status_code == 200
+    assert seen.json() == {"from": 1}
+
+
+async def test_a_manifest_from_before_per_attempt_names_is_still_read(
+    api_client: AsyncClient, session: AsyncSession
+) -> None:
+    _reg, claim = await _granted(api_client, session)
+    manifest = f"manifests/{claim['lease']['job_id']}.json"
+    StubCheckpointBucket.objects[manifest] = b'{"from": "old"}'
+    seen = await api_client.get(_url(claim, manifest), headers=_bearer(claim))
+    assert seen.json() == {"from": "old"}
+
+
+async def test_an_attempt_superseded_during_its_upload_is_refused(
+    api_client: AsyncClient, session: AsyncSession
+) -> None:
+    """A checkpoint body can take many seconds on a slow uplink. The lease is
+    checked again once the body has arrived, not only before it."""
+    reg, claim1 = await _granted(api_client, session)
+    blob = f"checkpoints/{claim1['lease']['job_id']}/e001-s00000100-slow0000.pt"
+
+    async def slow_body() -> AsyncIterator[bytes]:
+        yield b"first half"
+        await _supersede(api_client, session, reg, claim1)
+        yield b"second half"
+
+    resp = await api_client.put(_url(claim1, blob), content=slow_body(), headers=_bearer(claim1))
+    assert resp.status_code == 409, resp.text
+    assert StubCheckpointBucket.objects == {}
 
 
 async def test_only_rank_zero_writes(api_client: AsyncClient, session: AsyncSession) -> None:

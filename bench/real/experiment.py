@@ -8,7 +8,7 @@ of them into the tables for the paper.
 
     python -m bench.real.experiment scaling   --label n3 --jobs 12
     python -m bench.real.experiment placement --schedulers adaptive,round_robin --reps 10
-    python -m bench.real.experiment recovery  --reps 5
+    python -m bench.real.experiment recovery  --reps 10 --fault kill --victim node-08
     python -m bench.real.experiment stats
 
 Connection: ORCH_URL (e.g. https://api.172.198.136.166.sslip.io), ORCH_USER and
@@ -21,6 +21,8 @@ import argparse
 import asyncio
 import json
 import os
+import random
+import re
 import statistics
 import time
 from datetime import UTC, datetime
@@ -163,43 +165,134 @@ async def placement(args: argparse.Namespace) -> None:
         await client.aclose()
 
 
+def _steps_at_fault(logs: list[dict[str, Any]], fault_at: float) -> dict[str, Any]:
+    """Where training had got to when the fault hit, from the checkpoint lines.
+
+    ``last_checkpoint_step`` is recorded; ``est_step_at_fault`` extends it at the
+    rate between the checkpoints before it, so it is an estimate, and it assumes
+    the victim's clock agrees with this one.
+    """
+    marks = [
+        (_ts(entry["ts"]), int(m[1]))
+        for entry in logs
+        if (m := re.search(r"checkpoint: wrote \S+ \(step=(\d+)", entry["line"]))
+    ]
+    before = [(ts, step) for ts, step in marks if ts is not None and ts <= fault_at]
+    if not before:
+        return {"last_checkpoint_step": None, "est_step_at_fault": None}
+    (t0, s0), (t1, s1) = before[0], before[-1]
+    rate = (s1 - s0) / (t1 - t0) if t1 > t0 else None
+    return {
+        "last_checkpoint_step": s1,
+        "est_step_at_fault": round(s1 + rate * (fault_at - t1)) if rate else None,
+    }
+
+
+async def _start_on(
+    client: BenchClient, args: argparse.Namespace, names: dict[str, str]
+) -> dict[str, Any]:
+    """Submit until a job is running on ``--victim`` (any machine if not given)."""
+    for _ in range(6):
+        job = await client.submit(spec=_spec(args), scheduler_name=args.scheduler)
+        await client.wait_for_job_state(
+            job["id"], states={"RUNNING"}, timeout_seconds=args.timeout
+        )
+        detail = await client.job(job["id"])
+        if args.victim in (None, names.get(detail["leases"][-1]["node_id"])):
+            return detail
+        await client.cancel(job["id"])
+    raise SystemExit(f"no job was placed on {args.victim}; try --scheduler round_robin")
+
+
 async def recovery(args: argparse.Namespace) -> None:
-    """A person switches the training machine off; the times come from the server."""
+    """A person stops the training machine at a random moment.
+
+    ``--fault kill`` closes its agent; ``--fault cut`` only disconnects it, so it
+    keeps training and comes back while its replacement is running. Times are
+    from the server's records, relative to the operator's Enter key.
+    """
     client = await _client()
+    seed = args.seed if args.seed is not None else int(time.time())
+    delays = random.Random(seed)
+    cut = args.fault == "cut"
+    action = "turn its Wi-Fi OFF" if cut else "CLOSE its agent window"
+    trials: list[dict[str, Any]] = []
     try:
         fleet, names = await _fleet(client)
-        trials = []
-        for rep in range(args.reps):
-            job = await client.submit(spec=_spec(args), scheduler_name=args.scheduler)
-            await client.wait_for_job_state(
-                job["id"], states={"RUNNING"}, timeout_seconds=args.timeout
-            )
-            await asyncio.sleep(args.run_before_kill)
-            detail = await client.job(job["id"])
-            victim_id = detail["leases"][-1]["node_id"]
-            input(f"\n>>> rep {rep}: switch OFF {names.get(victim_id, victim_id)} "
-                  "now (close its window or unplug its network), then press Enter ")
-            killed_at = time.time()
-            (final,) = await _wait_all(client, [job["id"]], args.timeout)
-            events = {e["to_state"]: _ts(e["ts"]) for e in final["events"]}
-            node = next((n for n in await client.nodes() if n["id"] == victim_id), None)
-            last_beat = _ts(node["last_heartbeat_at"]) if node else None
-            reassigned = events.get("REASSIGNED")
-            logs = [entry["line"] for entry in await client.logs(job["id"])]
-            trials.append({
-                "rep": rep, "victim": names.get(victim_id), **_job_record(final, names),
-                "detect_s": reassigned - last_beat if reassigned and last_beat else None,
-                "detect_from_kill_s": reassigned - killed_at if reassigned else None,
-                "resumed_from_checkpoint": any("RESUMED from" in m for m in logs),
-            })
-            print(f"  rep {rep}: {trials[-1]}")
-            input(">>> switch that machine back ON (rerun its join command), then press Enter ")
-        _save("recovery", args.label, {
-            "kind": "recovery", "label": args.label, "fleet": fleet,
-            "spec": _spec(args), "trials": trials,
-        })
+        print(f"online: {[f['name'] for f in fleet]}")
+        try:
+            for rep in range(args.reps):
+                job = await _start_on(client, args, names)
+                victim_id = job["leases"][-1]["node_id"]
+                victim = names.get(victim_id, victim_id)
+                delay = delays.uniform(args.min_delay, args.max_delay)
+                print(f"\nrep {rep + 1}/{args.reps}: running on {victim}. Get ready there...")
+                await asyncio.sleep(delay)
+                await asyncio.to_thread(
+                    input, f"\a>>> NOW: on {victim}, {action}. Press Enter at the same moment "
+                )
+                fault_at = time.time()
+
+                deadline = time.monotonic() + args.timeout
+                while True:
+                    job = await client.job(job["id"])
+                    resumed = [
+                        e for e in job["events"] if "resumed_from_step" in e["detail"]
+                        and (_ts(e["ts"]) or 0) > fault_at
+                    ]
+                    if resumed or job["state"] in TERMINAL or time.monotonic() > deadline:
+                        break
+                    await asyncio.sleep(2)
+                if cut:
+                    await asyncio.to_thread(
+                        input, f"\a>>> Now turn Wi-Fi back ON on {victim}, then press Enter "
+                    )
+                    (job,) = await _wait_all(client, [job["id"]], args.timeout)
+                logs = await client.logs(job["id"])
+                if job["state"] not in TERMINAL:
+                    await client.cancel(job["id"])
+
+                after = [e for e in job["events"] if (_ts(e["ts"]) or 0) > fault_at]
+                lost = next((e for e in after if e["to_state"] == "REASSIGNED"), None)
+                lost_at = _ts(lost["ts"]) if lost else None
+                running = next(
+                    (_ts(e["ts"]) for e in after
+                     if e["to_state"] == "RUNNING" and lost_at and (_ts(e["ts"]) or 0) > lost_at
+                     and "resumed_from_step" not in e["detail"]), None)
+                resumed_at = _ts(resumed[0]["ts"]) if resumed else None
+                trials.append({
+                    "rep": rep, "fault": args.fault, "victim": victim,
+                    "survivor": names.get(job["leases"][-1]["node_id"]),
+                    "delay_s": delay, "killed_at": fault_at,
+                    "detect_s": lost_at - fault_at if lost_at else None,
+                    "restart_s": running - fault_at if running else None,
+                    "resumed_s": resumed_at - fault_at if resumed_at else None,
+                    "resumed_from_step":
+                        resumed[0]["detail"]["resumed_from_step"] if resumed else None,
+                    **_steps_at_fault(logs, fault_at),
+                    "detail": str(lost["detail"].get("message")) if lost else "",
+                    **_job_record(job, names),
+                })
+                print(f"  {json.dumps({k: trials[-1][k] for k in _SHOWN})}")
+                if not cut:
+                    await asyncio.to_thread(
+                        input, f">>> start the agent on {victim} again, wait until it is Online, "
+                        "then press Enter "
+                    )
+        finally:
+            # A session cut short still keeps the trials already done.
+            if trials:
+                _save("crash", args.label, {
+                    "kind": "crash", "label": args.label, "fault": args.fault, "seed": seed,
+                    "delay_range_s": [args.min_delay, args.max_delay],
+                    "fleet": fleet, "spec": _spec(args), "trials": trials,
+                })
     finally:
         await client.aclose()
+
+
+_SHOWN = ("detect_s", "resumed_s", "last_checkpoint_step", "est_step_at_fault",
+          "resumed_from_step", "attempts", "state")
 
 
 def _summary(values: list[float]) -> str:
@@ -218,6 +311,7 @@ def stats(_args: argparse.Namespace) -> None:
     from scipy.stats import mannwhitneyu
 
     runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(REPORT_DIR.glob("*.json"))]
+    runs = [r for r in runs if "kind" in r]  # other evidence files share the directory
     print("\n## Scaling (throughput vs machines)")
     for run in (r for r in runs if r["kind"] == "scaling"):
         print(f"- {run['label']}: {run['machines']} machines, {run['completed']} jobs, "
@@ -238,10 +332,10 @@ def stats(_args: argparse.Namespace) -> None:
         print(line)
 
     print("\n## Recovery")
-    trials = [t for r in runs if r["kind"] == "recovery" for t in r["trials"]]
-    for key in ("detect_s", "detect_from_kill_s", "jct_s"):
+    trials = [t for r in runs if r["kind"] in ("recovery", "crash") for t in r["trials"]]
+    for key in ("detect_s", "restart_s", "resumed_s"):
         print(f"- {key}: {_summary([t[key] for t in trials if t[key] is not None])}")
-    resumed = sum(t["resumed_from_checkpoint"] for t in trials)
+    resumed = sum(t["resumed_from_step"] is not None for t in trials)
     print(f"- resumed from checkpoint: {resumed}/{len(trials)}")
 
 
@@ -268,7 +362,12 @@ def main() -> None:
         "adaptive_no_latency,least_loaded,round_robin")
     sub.choices["placement"].add_argument("--reps", type=int, default=10)
     sub.choices["recovery"].add_argument("--reps", type=int, default=5)
-    sub.choices["recovery"].add_argument("--run-before-kill", type=float, default=30)
+    sub.choices["recovery"].add_argument("--fault", choices=("kill", "cut"), default="kill")
+    sub.choices["recovery"].add_argument("--victim", help="only accept jobs placed on this node")
+    sub.choices["recovery"].add_argument("--min-delay", type=float, default=15)
+    sub.choices["recovery"].add_argument("--max-delay", type=float, default=60)
+    sub.choices["recovery"].add_argument("--seed", type=int, help="default: the current time")
+    sub.choices["recovery"].set_defaults(epochs=8)
     sub.add_parser("stats")
     args = parser.parse_args()
     if args.command == "stats":

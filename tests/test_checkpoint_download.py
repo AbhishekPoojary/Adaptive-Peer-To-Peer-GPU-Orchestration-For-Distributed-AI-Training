@@ -20,6 +20,7 @@ from typing import Any
 import pytest
 from httpx import AsyncClient
 
+from orchestrator.core.config import get_settings
 from orchestrator.services import checkpoints as checkpoints_service
 from orchestrator.services.object_store import ObjectNotFoundError, ObjectStoreError
 from trainer.checkpoint import manifest_key
@@ -53,6 +54,11 @@ class StubCheckpointStore:
             return type(self).objects[key]
         except KeyError as exc:
             raise ObjectNotFoundError(key) from exc
+
+    def list_keys(self, *, prefix: str) -> list[str]:
+        if type(self).unreachable:
+            raise ObjectStoreError("stubbed storage outage")
+        return [k for k in type(self).objects if k.startswith(prefix)]
 
     def head_size_bytes(self, *, key: str) -> int | None:
         return type(self).sizes.get(key)
@@ -270,3 +276,21 @@ async def test_a_node_token_cannot_read_it(anon_client: AsyncClient) -> None:
         headers=auth_headers(reg["access_token"]),
     )
     assert response.status_code in (401, 403)
+
+
+async def test_download_uses_the_newest_attempts_manifest(api_client: AsyncClient) -> None:
+    """Attempt 10 beats attempt 9 (a numeric, not alphabetical, comparison) and
+    both beat a manifest written before attempts had their own."""
+    from orchestrator.services.checkpoints import attempt_manifest_key
+
+    job_id = await submit_job(api_client)
+    put_manifest(job_id, {**sample_entry(job_id), "key": f"checkpoints/{job_id}/old.pt"})
+    for epoch in (10, 9):
+        blob = f"checkpoints/{job_id}/attempt{epoch}.pt"
+        StubCheckpointStore.objects[blob] = f"model {epoch}".encode()
+        StubCheckpointStore.objects[attempt_manifest_key(job_id, epoch)] = json.dumps(
+            {"latest": {**sample_entry(job_id), "key": blob}}
+        ).encode()
+    found = checkpoints_service.latest_checkpoint_for(job_id, settings=get_settings())
+    assert found is not None
+    assert found.entry.key == f"checkpoints/{job_id}/attempt10.pt"
