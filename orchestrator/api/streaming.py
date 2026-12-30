@@ -11,7 +11,9 @@ Auth mirrors the REST lease endpoints: the same node bearer JWT, read from the
 checks, in order: token validity, node-path scope match, and epoch fencing —
 the query's ``epoch`` must equal the lease's job's *current* lease epoch, so a
 zombie agent from a reassigned job (stale epoch) is rejected exactly like the
-REST epoch fence in ``orchestrator.services.leases``. The decision logic lives
+REST epoch fence in ``orchestrator.services.leases``. The epoch is checked again
+before every frame is stored (:func:`frame_is_current`), because a connection
+can outlive the lease it was opened for. The connect-time decision logic lives
 in :func:`authorize_stream`, factored out of the WebSocket transport handling
 specifically so it can be unit-tested directly against a real Postgres-backed
 session without needing an actual WebSocket connection (see
@@ -34,6 +36,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import APIRouter, Depends, Query, WebSocket, WebSocketDisconnect
+from sqlalchemy import select
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -138,6 +141,30 @@ async def authorize_stream(
     return StreamAuthResult(StreamAuthOutcome.OK, job_id=job.id)
 
 
+#: States in which an attempt's frames are still its own to report. A finished
+#: attempt is included: the agent reports the result over REST while its last
+#: lines may still be in flight. A lost one (expired, released) is not.
+_REPORTING_STATES = (LeaseState.ACTIVE, LeaseState.COMPLETED, LeaseState.FAILED)
+
+
+async def frame_is_current(session: AsyncSession, *, lease_id: uuid.UUID, epoch: int) -> bool:
+    """Whether ``lease_id`` still speaks for its job at ``epoch``.
+
+    Reads without a lock: a stronger one would make every log line contend with
+    lease renewal and failure detection. A lease lost in the instant between
+    this read and the insert can therefore still land the frame in hand, which
+    is stored under its own lease id, and none after it.
+    """
+    row = (
+        await session.execute(
+            select(Lease.state, Lease.lease_epoch, Job.current_lease_epoch)
+            .join(Job, Job.id == Lease.job_id)
+            .where(Lease.id == lease_id)
+        )
+    ).one_or_none()
+    return row is not None and row[0] in _REPORTING_STATES and row[1] == row[2] == epoch
+
+
 def _frame_ts(raw: object) -> datetime:
     """Parse the frame's agent-side ``ts`` (unix epoch seconds) if present and
     valid; fall back to the server's receive time otherwise. Never raises."""
@@ -228,9 +255,16 @@ _FRAME_ATTEMPTS = 3
 
 
 async def _persist_frame_resiliently(
-    session: AsyncSession, *, job_id: uuid.UUID, lease_id: uuid.UUID, frame: dict[str, Any]
-) -> None:
+    session: AsyncSession,
+    *,
+    job_id: uuid.UUID,
+    lease_id: uuid.UUID,
+    epoch: int,
+    frame: dict[str, Any],
+) -> bool:
     """Persist one frame, surviving a database error instead of dying of it.
+
+    Returns ``False``, storing nothing, once the lease has been superseded.
 
     Before this, a single failed insert raised out of the receive loop and
     ended the stream, so one deadlock lost every later log line and metric of
@@ -240,8 +274,11 @@ async def _persist_frame_resiliently(
     """
     for attempt in range(1, _FRAME_ATTEMPTS + 1):
         try:
+            if not await frame_is_current(session, lease_id=lease_id, epoch=epoch):
+                await session.rollback()
+                return False
             await _persist_frame(session, job_id=job_id, lease_id=lease_id, frame=frame)
-            return
+            return True
         except DBAPIError as exc:
             await session.rollback()
             if attempt == _FRAME_ATTEMPTS:
@@ -252,7 +289,7 @@ async def _persist_frame_resiliently(
                     attempt,
                     exc.orig,
                 )
-                return
+                return True
             logger.warning(
                 "retrying a %s frame for job=%s (attempt %d): %s",
                 frame.get("type"),
@@ -260,6 +297,7 @@ async def _persist_frame_resiliently(
                 attempt,
                 exc.orig,
             )
+    return True
 
 
 @router.websocket("/nodes/{node_id}/leases/{lease_id}/stream")
@@ -304,9 +342,18 @@ async def lease_stream(
                 logger.warning("dropping non-object frame for job=%s: %r", job_id, frame)
                 continue
             record_activity(node_id)
-            await _persist_frame_resiliently(
-                session, job_id=job_id, lease_id=lease_id, frame=frame
-            )
+            if not await _persist_frame_resiliently(
+                session, job_id=job_id, lease_id=lease_id, epoch=epoch, frame=frame
+            ):
+                logger.info(
+                    "stream cut off, lease superseded: node=%s lease=%s job=%s epoch=%d",
+                    node_id,
+                    lease_id,
+                    job_id,
+                    epoch,
+                )
+                await websocket.close(code=CLOSE_STALE_EPOCH, reason="stale lease epoch")
+                return
     except WebSocketDisconnect:
         logger.info(
             "stream disconnected: node=%s lease=%s job=%s epoch=%d",

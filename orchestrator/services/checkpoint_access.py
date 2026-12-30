@@ -20,11 +20,10 @@ the live database rather than against the token alone:
 * the key must belong to **this job**: its manifest, or a blob under its own
   prefix. A token for one job can never name another job's objects.
 
-What it does not close: a check-then-write window of one request. A lease
-fenced between the check and the MinIO write lands that one write. It is
-harmless for the reason ADR-006 already relies on: blob keys are unique per
-write, and the superseded trainer is killed by its agent within one renewal
-cycle of losing the lease.
+A lease can still be fenced between the check and the MinIO write, and that one
+write then lands. It cannot affect the successor: blob keys are unique per
+write, and each attempt's manifest is stored under its own lease epoch
+(ADR-006 addendum 4).
 """
 
 from __future__ import annotations

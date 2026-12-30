@@ -45,6 +45,11 @@ from orchestrator.services.checkpoint_access import (
     authorize,
     authorize_live_lease,
 )
+from orchestrator.services.checkpoints import (
+    attempt_manifest_key,
+    manifest_object_key,
+    read_newest_manifest,
+)
 from orchestrator.services.datasets import get_dataset
 from orchestrator.services.jobs import IllegalTransitionError
 from orchestrator.services.leases import (
@@ -447,8 +452,12 @@ async def _checkpoint_grant(
     authorization: str | None,
     session: AsyncSession,
     settings: Settings,
-) -> None:
-    """Authenticate the trainer's lease token and apply the checkpoint rules."""
+) -> tuple[str, int]:
+    """Authenticate the trainer's lease token and apply the checkpoint rules.
+
+    Returns the job id and lease epoch it acts for, and releases the database
+    connection so that none is held during storage or network I/O.
+    """
     token_lease, token_job = _bearer_token(authorization, settings)
     try:
         grant = await authorize(
@@ -462,6 +471,9 @@ async def _checkpoint_grant(
     except CheckpointAccessDeniedError as exc:
         raise HTTPException(status_code=exc.status, detail=exc.detail) from exc
     record_activity(grant.lease.node_id)
+    acting_for = (str(grant.job.id), grant.lease.lease_epoch)
+    await session.rollback()
+    return acting_for
 
 
 @router.get("/leases/{lease_id}/checkpoint-objects/{key:path}")
@@ -479,7 +491,7 @@ async def read_checkpoint_object(
     unreachable, kept distinct so the trainer's log says which of the two
     happened rather than reporting an outage as "no prior checkpoint".
     """
-    await _checkpoint_grant(
+    job_id, _epoch = await _checkpoint_grant(
         lease_id=lease_id,
         key=key,
         write=False,
@@ -487,10 +499,12 @@ async def read_checkpoint_object(
         session=session,
         settings=settings,
     )
-    await session.rollback()  # read-only; release the connection before I/O
     store = CheckpointObjectStore(settings)
     try:
-        data = await asyncio.to_thread(store.get_bytes, key=key)
+        if key == manifest_object_key(job_id):
+            data = await asyncio.to_thread(read_newest_manifest, store, job_id)
+        else:
+            data = await asyncio.to_thread(store.get_bytes, key=key)
     except ObjectNotFoundError as exc:
         raise HTTPException(status_code=404, detail="no such checkpoint object") from exc
     except ObjectStoreError as exc:
@@ -516,16 +530,24 @@ async def write_checkpoint_object(
     The size is checked against the declared length before the body is read
     and again after, so an oversized upload is refused without buffering it
     when the client is honest about its length and still refused when not.
+
+    The lease is checked again once the body has arrived, because an upload can
+    outlast the attempt that started it. A manifest is stored under the
+    attempt's own epoch, so even a write that lands after the attempt has been
+    superseded cannot replace its successor's (ADR-006 addendum 4).
     """
-    await _checkpoint_grant(
-        lease_id=lease_id,
-        key=key,
-        write=True,
-        authorization=authorization,
-        session=session,
-        settings=settings,
-    )
-    await session.rollback()
+
+    async def check() -> tuple[str, int]:
+        return await _checkpoint_grant(
+            lease_id=lease_id,
+            key=key,
+            write=True,
+            authorization=authorization,
+            session=session,
+            settings=settings,
+        )
+
+    await check()
     too_large = HTTPException(
         status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
         detail=f"checkpoint objects are limited to {settings.checkpoint_max_bytes} bytes",
@@ -538,6 +560,9 @@ async def write_checkpoint_object(
     if len(data) > limit:
         raise too_large
 
+    job_id, epoch = await check()
+    if key == manifest_object_key(job_id):
+        key = attempt_manifest_key(job_id, epoch)
     store = CheckpointObjectStore(settings)
     try:
         await asyncio.to_thread(store.ensure_bucket)

@@ -175,6 +175,23 @@ class _BucketStore:
             raise ObjectStoreError(f"could not read {key}: {exc}") from exc
         return data
 
+    def list_keys(self, *, prefix: str) -> list[str]:
+        """Every key under ``prefix``; empty when there are none."""
+        import botocore.exceptions
+
+        client = self._get_client()
+        try:
+            pages = client.get_paginator("list_objects_v2").paginate(
+                Bucket=self._bucket, Prefix=prefix
+            )
+            return [str(item["Key"]) for page in pages for item in page.get("Contents", [])]
+        except botocore.exceptions.ClientError as exc:
+            if exc.response.get("Error", {}).get("Code", "") in ("NoSuchBucket", "404"):
+                return []
+            raise ObjectStoreError(f"could not list {prefix}: {exc}") from exc
+        except botocore.exceptions.BotoCoreError as exc:
+            raise ObjectStoreError(f"could not list {prefix}: {exc}") from exc
+
     def head_size_bytes(self, *, key: str) -> int | None:
         """Object size, or None if it cannot be determined.
 

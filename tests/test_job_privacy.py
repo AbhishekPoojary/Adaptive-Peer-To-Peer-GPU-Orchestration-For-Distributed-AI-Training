@@ -39,6 +39,9 @@ class StubEmptyCheckpointStore:
     def get_bytes(self, *, key: str) -> bytes:
         raise ObjectNotFoundError(key)
 
+    def list_keys(self, *, prefix: str) -> list[str]:
+        return []
+
 
 @pytest.fixture(autouse=True)
 def empty_checkpoint_store(monkeypatch: pytest.MonkeyPatch) -> None:
