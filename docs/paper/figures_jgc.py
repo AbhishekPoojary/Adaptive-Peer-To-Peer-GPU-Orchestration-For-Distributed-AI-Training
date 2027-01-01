@@ -392,11 +392,11 @@ plt.close(fig)
 
 # ---- Fig 6.2 recovery timeline ----------------------------------------------
 tr = (
-    load(RR + "20261012T113518-recovery-trial.json")["trials"]
-    + load(RR + "20261012T114514-recovery-runs.json")["trials"]
+    load(RR + "20261230T130925-crash-kill.json")["trials"]
+    + load(RR + "20261230T135235-crash-cut.json")["trials"]
 )
-tr = sorted(tr, key=lambda t: ("expired" in t["detail"], t["detect_s"]))
-fig, ax = plt.subplots(figsize=(3.9, 3.1))
+tr = sorted(tr, key=lambda t: (t["fault"] == "cut", "expired" in t["detail"], t["detect_s"]))
+fig, ax = plt.subplots(figsize=(3.9, 3.5))
 N = len(tr)
 for i, t in enumerate(tr):
     y = N - i
@@ -418,19 +418,24 @@ for i, t in enumerate(tr):
     ax.text(
         t["resumed_s"] + 0.35,
         y,
-        f"step {t['resumed_from_step']}",
+        f"{t['resumed_from_step']} (−{t['est_step_at_fault'] - t['resumed_from_step']})",
         va="center",
         fontsize=7.8,
         color=G1,
     )
 ax.set_yticks(range(1, N + 1))
-ax.set_yticklabels([str(N + 1 - k) for k in range(1, N + 1)])
-ax.set_ylabel("Trial (sorted)")
+count = {"kill": 0, "cut": 0}
+names = []
+for t in tr:
+    count[t["fault"]] += 1
+    names.append(f"{t['fault']} {count[t['fault']]}")
+ax.set_yticklabels(names[::-1])
+ax.axhline(count["cut"] + 0.5, color=G2, lw=0.6, ls=":")
 ax.set_ylim(0.3, N + 0.7)
-ax.set_xlim(-0.8, 27.5)
-ax.set_xlabel("Seconds after the machine was killed")
+ax.set_xlim(-0.8, 43)
+ax.set_xlabel("Seconds after the machine's last heartbeat")
 h = [
-    Line2D([], [], marker="x", ls="", color=ACC2, label="kill"),
+    Line2D([], [], marker="x", ls="", color=ACC2, label="last heartbeat"),
     Line2D([], [], color=G3, lw=3, label="until detector fires"),
     Line2D([], [], color=ACC2, lw=3, label="until lease expires"),
     Line2D([], [], color=G2, lw=3, label="new lease, trainer start"),
