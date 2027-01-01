@@ -113,3 +113,27 @@ node-12 reached its usage limit). Notebooks ran the agent unsandboxed.
 - `20261223-decisions.json`: the scheduler's audit records for the runs above.
 - All real-fleet results before this day ran on the 1 GB coordinator (up 79 days,
   about 250 GB swapped in), so their absolute times may be inflated.
+
+## 30 Dec 2026: crash tests with random kills and network cuts
+
+Machines: node-03 (victim) and node-02 (survivor, also ran the experiment client), on
+separate phone hotspots. Coordinator: B1ms, commit 496387d (checkpoints and logs fenced
+per attempt). Times count from the last heartbeat received, on the coordinator's clock.
+
+| File | Trials | Use |
+|---|---|---|
+| `20261230T124442-crash-practice.json` | 1 | practice, not counted |
+| `20261230T130925-crash-kill.json` | 10 kills, random delay 15-60 s, 1 round repeated | **paper** |
+| `20261230T135235-crash-cut.json` | 3 network cuts, random delay 15-40 s | **paper** |
+| `20261230-checkpoint-uploads.json` | uploads accepted and refused per lease | **paper** |
+
+- Repeated round: job 82558e12 had moved or ended before the kill; cause unknown.
+- Not in the cut file: four jobs were cancelled before its first trial (c31b612b,
+  2731f002, 26ab1254, 3db35ecd). The script did not record such jobs; it does now.
+- c31b612b had been reassigned before any fault, yet node-03 trained it to the last step.
+  All 25 of its uploads were refused. The likely cause, an agent that lost its lease while
+  the container was starting, is fixed in the agent and covered by a test.
+- `estimated step at the fault` is extrapolated from the job's log, not measured.
+- `docs/paper/upload_log.py` made the upload counts from the coordinator's log, which stays
+  private because it contains network addresses. Refusals include jobs that the experiment
+  cancelled itself; `replaced` marks attempts that had a successor.

@@ -172,6 +172,46 @@ fig.tight_layout(pad=0.4)
 fig.savefig(FIG / "fig_recovery.png")
 plt.close(fig)
 
+# --- Crash tests of 30 Dec: randomised kills and network cuts ---------------
+# Times count from the last heartbeat received, on the coordinator's clock, so
+# they are kept apart from the October trials, which count from the kill.
+def crash(label: str) -> dict[str, object]:
+    d = json.loads(next(REAL.glob(f"20261230*-crash-{label}.json")).read_text(encoding="utf-8"))
+    ts = d["trials"]
+    steps = d["spec"]["epochs"] * math.ceil(50_000 / d["spec"]["batch_size"])
+    lost = [t["est_step_at_fault"] - t["resumed_from_step"] for t in ts]
+    paths = {
+        "detector": [t["detect_s"] for t in ts if "suspicion" in t["detail"]],
+        "lease": [t["detect_s"] for t in ts if "expired" in t["detail"]],
+    }
+    assert sum(map(len, paths.values())) == len(ts)
+    assert all(t["resumed_from_step"] is not None and t["attempts"] == 2 for t in ts)
+    return {
+        **{k: summary([t[k] for t in ts]) for k in ("detect_s", "restart_s", "resumed_s")},
+        "trials": len(ts),
+        "delay_range_s": d["delay_range_s"],
+        "by_path": {k: summary(v) for k, v in paths.items() if v},
+        "steps_total": steps,
+        "steps_lost": summary(lost),
+        "discarded": len(d["discarded"]),
+        "completed": sum(t["state"] == "COMPLETED" for t in ts),
+        "accuracy": [t["accuracy"] for t in ts if t["accuracy"] is not None],
+    }
+
+
+up = json.loads((REAL / "20261230-checkpoint-uploads.json").read_text(encoding="utf-8"))["leases"]
+up = [r for r in up if not r["practice"]]
+replaced = [r for r in up if r["replaced"]]
+assert not any(
+    r["accepted_after_first_refusal"] or r["accepted_after_next_attempt_began"] for r in up
+)
+numbers["crash"] = {
+    "kill": crash("kill"),
+    "cut": crash("cut"),
+    "replaced_attempts": len(replaced),
+    "replaced_refused": sorted((r["refused"] for r in replaced if r["refused"]), reverse=True),
+}
+
 # --- Scaling (makespan of a 12-job queue) -----------------------------------
 scaling = {}
 for f in sorted(REAL.glob("*scaling*.json")):

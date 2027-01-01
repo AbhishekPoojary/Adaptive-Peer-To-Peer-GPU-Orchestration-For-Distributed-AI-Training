@@ -16,6 +16,7 @@ cancelling the execution task really does stop the container.
 from __future__ import annotations
 
 import asyncio
+import threading
 from typing import Any
 
 import httpx
@@ -186,3 +187,63 @@ async def test_cancelling_execution_stops_the_container(
         await task
 
     assert container.stopped is True, "abandoned container must be stopped"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("unsandboxed", [False, True])
+async def test_cancelling_during_launch_still_stops_the_trainer(
+    monkeypatch: pytest.MonkeyPatch, unsandboxed: bool
+) -> None:
+    """The lease can be lost while the trainer is still starting.
+
+    The launch runs in a thread, which cancellation cannot interrupt: the
+    trainer starts anyway. It must be stopped, and the task must stay alive
+    until it is, because the agent takes no new work while the task drains.
+    """
+    from agent.runtime import execution as execution_module
+
+    container = FakeStoppableContainer()
+    launching = threading.Event()
+    finish_launch = threading.Event()
+
+    def slow_launch(*_args: Any, **_kwargs: Any) -> FakeStoppableContainer:
+        launching.set()
+        finish_launch.wait(timeout=5)
+        return container
+
+    monkeypatch.setattr(execution_module, "launch_trainer_container", slow_launch)
+    monkeypatch.setattr(execution_module, "launch_trainer_process", slow_launch)
+    monkeypatch.setattr(
+        execution_module, "ensure_dataset_cache_volume", lambda *a, **k: None
+    )
+    monkeypatch.setattr(
+        execution_module, "build_run_kwargs", lambda **k: {"environment": {}}
+    )
+
+    task = asyncio.ensure_future(
+        execution_module.run_lease_execution(
+            docker_client=None if unsandboxed else object(),  # type: ignore[arg-type]
+            orchestrator_http_base="http://orchestrator.invalid",
+            node_id="node-1",
+            access_token="token",
+            lease_id="lease-abandoned",
+            lease_epoch=1,
+            job_id="job-reassigned",
+            job_spec={},
+            has_gpu=False,
+            launch_config=TrainerLaunchConfig(image="trainer:test"),
+            unsandboxed=unsandboxed,
+        )
+    )
+    try:
+        assert await asyncio.to_thread(launching.wait, 5)
+        task.cancel()
+        await asyncio.sleep(0.05)
+        ended_early = task.done()
+    finally:
+        finish_launch.set()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+
+    assert not ended_early, "the task must wait for the launch it cannot interrupt"
+    assert container.stopped is True, "the trainer that started anyway must be stopped"

@@ -1,0 +1,127 @@
+{
+ "kind": "crash",
+ "label": "cut",
+ "fault": "cut",
+ "seed": 1798636475,
+ "delay_range_s": [
+  15,
+  40.0
+ ],
+ "fleet": [
+  {
+   "name": "node-02",
+   "gpus": [],
+   "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+   "cores": 12,
+   "enrolled_by": null
+  },
+  {
+   "name": "node-03",
+   "gpus": [
+    "NVIDIA GeForce RTX 3050 Laptop GPU"
+   ],
+   "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+   "cores": 16,
+   "enrolled_by": "panchan330"
+  }
+ ],
+ "spec": {
+  "dataset": "cifar10",
+  "model": "small_cnn",
+  "epochs": 8,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "world_size": 1,
+  "sync_every": 1
+ },
+ "trials": [
+  {
+   "rep": 0,
+   "fault": "cut",
+   "victim": "node-03",
+   "survivor": "node-02",
+   "delay_s": 26.27101204411874,
+   "last_heartbeat_at": 1798636629.781664,
+   "entered_at": 1798636633.2220473,
+   "detect_s": 25.975515127182007,
+   "restart_s": 28.337337017059326,
+   "resumed_s": 32.648686170578,
+   "resumed_from_step": 100,
+   "last_checkpoint_step": 100,
+   "est_step_at_fault": 636,
+   "detail": "1 cohort lease(s) expired without progress; the whole attempt was torn down and requeued for rescheduling under a new lease epoch.",
+   "id": "aae76965-68c8-4f6a-9f30-acab1c7706e1",
+   "state": "COMPLETED",
+   "scheduler": "adaptive",
+   "nodes": [
+    "node-02",
+    "node-03"
+   ],
+   "attempts": 2,
+   "wait_s": 6.648945093154907,
+   "jct_s": 772.8883190155029,
+   "submitted": 1798636582.033356,
+   "finished": 1798637354.921675,
+   "accuracy": 0.7607
+  },
+  {
+   "rep": 1,
+   "fault": "cut",
+   "victim": "node-03",
+   "survivor": "node-02",
+   "delay_s": 19.001935802964365,
+   "last_heartbeat_at": 1798637386.689253,
+   "entered_at": 1798637390.2372203,
+   "detect_s": 7.802567958831787,
+   "restart_s": 10.375618934631348,
+   "resumed_s": 16.803332805633545,
+   "resumed_from_step": 100,
+   "last_checkpoint_step": 100,
+   "est_step_at_fault": 749,
+   "detail": "1 cohort lease(s) expired without progress; the whole attempt was torn down and requeued for rescheduling under a new lease epoch.",
+   "id": "098fa4ee-65d1-4c88-8e06-32502f037215",
+   "state": "COMPLETED",
+   "scheduler": "adaptive",
+   "nodes": [
+    "node-02",
+    "node-03"
+   ],
+   "attempts": 2,
+   "wait_s": 0.5757770538330078,
+   "jct_s": 730.8326549530029,
+   "submitted": 1798637359.384671,
+   "finished": 1798638090.217326,
+   "accuracy": 0.7713
+  },
+  {
+   "rep": 2,
+   "fault": "cut",
+   "victim": "node-03",
+   "survivor": "node-02",
+   "delay_s": 23.11695015325393,
+   "last_heartbeat_at": 1798638132.892964,
+   "entered_at": 1798638135.3882084,
+   "detect_s": 11.61415719985962,
+   "restart_s": 14.030746221542358,
+   "resumed_s": 25.744505167007446,
+   "resumed_from_step": 391,
+   "last_checkpoint_step": 391,
+   "est_step_at_fault": 1301,
+   "detail": "node-03 stopped responding (\u03c6-accrual suspicion 3.9 \u2265 3.0 after 11.6s of silence (mean interval 1.66s, std 0.53s, acceptable pause 8.0s)); its lease was torn down and the job requeued for reassignment.",
+   "id": "66a62cc6-8180-4c94-b040-df803776ec2f",
+   "state": "COMPLETED",
+   "scheduler": "adaptive",
+   "nodes": [
+    "node-02",
+    "node-03"
+   ],
+   "attempts": 2,
+   "wait_s": 0.9526960849761963,
+   "jct_s": 648.354070186615,
+   "submitted": 1798638098.699113,
+   "finished": 1798638747.053183,
+   "accuracy": 0.7757
+  }
+ ],
+ "discarded": []
+}
