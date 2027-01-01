@@ -17,6 +17,7 @@ import asyncio
 import logging
 import queue
 import threading
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -63,6 +64,31 @@ class DockerLaunchError(Exception):
     lease honestly rather than report an empty result."""
 
 
+async def _launch_or_stop(
+    launch: Callable[..., SupportsLogs], /, *args: Any, **kwargs: Any
+) -> SupportsLogs:
+    """Run a blocking launch in a thread; if cancelled meanwhile, stop its trainer.
+
+    Cancellation cannot interrupt the thread, so the trainer starts anyway. With
+    nobody holding it, it would train to the end beside this node's next job.
+    """
+    launching = asyncio.ensure_future(asyncio.to_thread(launch, *args, **kwargs))
+    try:
+        return await asyncio.shield(launching)
+    except asyncio.CancelledError:
+        try:
+            container = await launching
+        except Exception as exc:
+            logger.info("cancelled during a launch that failed anyway: %s", exc)
+        else:
+            logger.info(
+                "cancelled during launch: stopping abandoned trainer %s",
+                getattr(container, "id", "?"),
+            )
+            await asyncio.to_thread(stop_container, container)
+        raise
+
+
 async def _launch_unsandboxed(
     *,
     run_kwargs: dict[str, Any],
@@ -86,7 +112,7 @@ async def _launch_unsandboxed(
             )
         environment.update(multi_machine_environment(rendezvous))
     try:
-        return await asyncio.to_thread(
+        return await _launch_or_stop(
             launch_trainer_process,
             environment=environment,
             data_cache_dir=Path(launch_config.unsandboxed_data_cache_dir),
@@ -247,7 +273,7 @@ async def run_lease_execution(
         if rendezvous is not None and rendezvous.world_size > 1:
             ensure_rendezvous_network(docker_client, name=rendezvous.network)
         try:
-            container = await asyncio.to_thread(
+            container = await _launch_or_stop(
                 launch_trainer_container, docker_client, run_kwargs=run_kwargs
             )
         except Exception as exc:
