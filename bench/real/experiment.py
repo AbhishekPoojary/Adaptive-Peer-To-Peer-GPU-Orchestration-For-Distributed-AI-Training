@@ -166,40 +166,49 @@ async def placement(args: argparse.Namespace) -> None:
 
 
 def _steps_at_fault(logs: list[dict[str, Any]], fault_at: float) -> dict[str, Any]:
-    """Where training had got to when the fault hit, from the checkpoint lines.
+    """Where training had got to when the machine was lost, from its log lines.
 
-    ``last_checkpoint_step`` is recorded; ``est_step_at_fault`` extends it at the
-    rate between the checkpoints before it, so it is an estimate, and it assumes
-    the victim's clock agrees with this one.
+    Lines the trainer prints the moment it reaches a step give the position and
+    the rate; ``est_step_at_fault`` extends the last one to the fault. It is an
+    estimate, and assumes the victim's clock agrees with the server's.
+    ``last_checkpoint_step`` is the last write the victim lived to report.
     """
-    marks = [
-        (_ts(entry["ts"]), int(m[1]))
-        for entry in logs
-        if (m := re.search(r"checkpoint: wrote \S+ \(step=(\d+)", entry["line"]))
-    ]
-    before = [(ts, step) for ts, step in marks if ts is not None and ts <= fault_at]
-    if not before:
-        return {"last_checkpoint_step": None, "est_step_at_fault": None}
-    (t0, s0), (t1, s1) = before[0], before[-1]
-    rate = (s1 - s0) / (t1 - t0) if t1 > t0 else None
-    return {
-        "last_checkpoint_step": s1,
-        "est_step_at_fault": round(s1 + rate * (fault_at - t1)) if rate else None,
-    }
+    reached: list[tuple[float, int]] = []
+    written = None
+    for entry in logs:
+        ts = _ts(entry["ts"])
+        if ts is None or ts > fault_at:
+            continue
+        if m := re.search(r"global_step=(\d+)|skipping step (\d+)", entry["line"]):
+            reached.append((ts, int(m[1] or m[2])))
+        elif m := re.search(r"checkpoint: wrote \S+ \(step=(\d+)", entry["line"]):
+            written = int(m[1])
+    est = None
+    if len(reached) > 1:
+        (t0, s0), (t1, s1) = reached[0], reached[-1]
+        if t1 > t0:
+            est = round(s1 + (s1 - s0) / (t1 - t0) * (fault_at - t1))
+    return {"last_checkpoint_step": written, "est_step_at_fault": est}
 
 
 async def _start_on(
-    client: BenchClient, args: argparse.Namespace, names: dict[str, str]
+    client: BenchClient, args: argparse.Namespace, names: dict[str, str],
+    discarded: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Submit until a job is running on ``--victim`` (any machine if not given)."""
+    """Submit until a job is running on ``--victim`` (any machine if not given).
+
+    Jobs placed elsewhere are cancelled and added to ``discarded``.
+    """
     for _ in range(6):
         job = await client.submit(spec=_spec(args), scheduler_name=args.scheduler)
         await client.wait_for_job_state(
             job["id"], states={"RUNNING"}, timeout_seconds=args.timeout
         )
         detail = await client.job(job["id"])
-        if args.victim in (None, names.get(detail["leases"][-1]["node_id"])):
+        placed = names.get(detail["leases"][-1]["node_id"])
+        if args.victim in (None, placed):
             return detail
+        discarded.append({"id": job["id"], "why": f"placed on {placed}, not {args.victim}"})
         await client.cancel(job["id"])
     raise SystemExit(f"no job was placed on {args.victim}; try --scheduler round_robin")
 
@@ -207,42 +216,59 @@ async def _start_on(
 async def recovery(args: argparse.Namespace) -> None:
     """A person stops the training machine at a random moment.
 
-    ``--fault kill`` closes its agent; ``--fault cut`` only disconnects it, so it
-    keeps training and comes back while its replacement is running. Times are
-    from the server's records, relative to the operator's Enter key.
+    ``--fault kill`` ends its agent and trainer; ``--fault cut`` only disconnects
+    it, so it keeps training and comes back while its replacement is running.
+    Every time is on the server's clock and counts from the last heartbeat it
+    received from the victim, which precedes the fault by at most one heartbeat
+    interval. The operator's Enter key is recorded but not used for timing.
     """
     client = await _client()
     seed = args.seed if args.seed is not None else int(time.time())
     delays = random.Random(seed)
     cut = args.fault == "cut"
-    action = "turn its Wi-Fi OFF" if cut else "CLOSE its agent window"
+    action = "turn its Wi-Fi OFF" if cut else "run the STOP command"
     trials: list[dict[str, Any]] = []
+    discarded: list[dict[str, Any]] = []
     try:
         fleet, names = await _fleet(client)
         print(f"online: {[f['name'] for f in fleet]}")
         try:
-            for rep in range(args.reps):
-                job = await _start_on(client, args, names)
+            while (rep := len(trials)) < args.reps:
+                job = await _start_on(client, args, names, discarded)
                 victim_id = job["leases"][-1]["node_id"]
                 victim = names.get(victim_id, victim_id)
                 delay = delays.uniform(args.min_delay, args.max_delay)
                 print(f"\nrep {rep + 1}/{args.reps}: running on {victim}. Get ready there...")
                 await asyncio.sleep(delay)
+                job = await client.job(job["id"])
+                if job["state"] != "RUNNING" or job["current_lease_epoch"] != 1:
+                    print("  the job moved or ended by itself first; starting this one again")
+                    discarded.append({"id": job["id"], "why": "changed before the fault"})
+                    if job["state"] not in TERMINAL:
+                        await client.cancel(job["id"])
+                    continue
                 await asyncio.to_thread(
-                    input, f"\a>>> NOW: on {victim}, {action}. Press Enter at the same moment "
+                    input, f"\a>>> NOW: on {victim}, {action}. Then press Enter here "
                 )
-                fault_at = time.time()
+                entered_at = time.time()
+                fault_at = None
 
                 deadline = time.monotonic() + args.timeout
                 while True:
                     job = await client.job(job["id"])
-                    resumed = [
-                        e for e in job["events"] if "resumed_from_step" in e["detail"]
-                        and (_ts(e["ts"]) or 0) > fault_at
-                    ]
+                    beat = next(
+                        n["last_heartbeat_at"] for n in await client.nodes()
+                        if n["id"] == victim_id
+                    )
+                    # Silent once its job has been taken away, so this is the last one.
+                    if fault_at is None and any(
+                        e["to_state"] == "REASSIGNED" for e in job["events"]
+                    ):
+                        fault_at = _ts(beat)
+                    resumed = [e for e in job["events"] if "resumed_from_step" in e["detail"]]
                     if resumed or job["state"] in TERMINAL or time.monotonic() > deadline:
                         break
-                    await asyncio.sleep(2)
+                    await asyncio.sleep(1)
                 if cut:
                     await asyncio.to_thread(
                         input, f"\a>>> Now turn Wi-Fi back ON on {victim}, then press Enter "
@@ -252,6 +278,12 @@ async def recovery(args: argparse.Namespace) -> None:
                 if job["state"] not in TERMINAL:
                     await client.cancel(job["id"])
 
+                if fault_at is None:
+                    print("  the job was never taken away; recorded as discarded")
+                    discarded.append({"id": job["id"], "why": "never reassigned"})
+                    await asyncio.to_thread(
+                        input, f">>> make sure {victim} is Online, then press Enter ")
+                    continue
                 after = [e for e in job["events"] if (_ts(e["ts"]) or 0) > fault_at]
                 lost = next((e for e in after if e["to_state"] == "REASSIGNED"), None)
                 lost_at = _ts(lost["ts"]) if lost else None
@@ -263,7 +295,8 @@ async def recovery(args: argparse.Namespace) -> None:
                 trials.append({
                     "rep": rep, "fault": args.fault, "victim": victim,
                     "survivor": names.get(job["leases"][-1]["node_id"]),
-                    "delay_s": delay, "killed_at": fault_at,
+                    "delay_s": delay, "last_heartbeat_at": fault_at,
+                    "entered_at": entered_at,
                     "detect_s": lost_at - fault_at if lost_at else None,
                     "restart_s": running - fault_at if running else None,
                     "resumed_s": resumed_at - fault_at if resumed_at else None,
@@ -280,12 +313,13 @@ async def recovery(args: argparse.Namespace) -> None:
                         "then press Enter "
                     )
         finally:
-            # A session cut short still keeps the trials already done.
-            if trials:
+            # A session cut short still keeps what it already did.
+            if trials or discarded:
                 _save("crash", args.label, {
                     "kind": "crash", "label": args.label, "fault": args.fault, "seed": seed,
                     "delay_range_s": [args.min_delay, args.max_delay],
                     "fleet": fleet, "spec": _spec(args), "trials": trials,
+                    "discarded": discarded,
                 })
     finally:
         await client.aclose()

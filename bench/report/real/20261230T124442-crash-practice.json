@@ -1,0 +1,67 @@
+{
+ "kind": "crash",
+ "label": "practice",
+ "fault": "kill",
+ "seed": 1798634558,
+ "delay_range_s": [
+  15,
+  60
+ ],
+ "fleet": [
+  {
+   "name": "node-02",
+   "gpus": [],
+   "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+   "cores": 12,
+   "enrolled_by": null
+  },
+  {
+   "name": "node-03",
+   "gpus": [
+    "NVIDIA GeForce RTX 3050 Laptop GPU"
+   ],
+   "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+   "cores": 16,
+   "enrolled_by": "panchan330"
+  }
+ ],
+ "spec": {
+  "dataset": "cifar10",
+  "model": "small_cnn",
+  "epochs": 8,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "world_size": 1,
+  "sync_every": 1
+ },
+ "trials": [
+  {
+   "rep": 0,
+   "fault": "kill",
+   "victim": "node-03",
+   "survivor": "node-02",
+   "delay_s": 27.87061022213595,
+   "killed_at": 1798634602.4730031,
+   "detect_s": 6.617570877075195,
+   "restart_s": 8.464708805084229,
+   "resumed_s": 19.976690769195557,
+   "resumed_from_step": 782,
+   "last_checkpoint_step": 391,
+   "est_step_at_fault": 1068,
+   "detail": "node-03 stopped responding (\u03c6-accrual suspicion 3.7 \u2265 3.0 after 13.0s of silence (mean interval 1.77s, std 0.92s, acceptable pause 8.0s)); its lease was torn down and the job requeued for reassignment.",
+   "id": "3fb6224f-3f87-463e-b8b2-16083978e4ec",
+   "state": "RUNNING",
+   "scheduler": "adaptive",
+   "nodes": [
+    "node-02",
+    "node-03"
+   ],
+   "attempts": 2,
+   "wait_s": 1.3859949111938477,
+   "jct_s": null,
+   "submitted": 1798634558.858593,
+   "finished": null,
+   "accuracy": null
+  }
+ ]
+}
